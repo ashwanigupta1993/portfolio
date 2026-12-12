@@ -1,6 +1,6 @@
 var root = document.documentElement;
 
-// Theme toggle: light by default, remembers the visitor's choice
+// Theme toggle: dark by default, remembers the visitor's choice
 document.querySelector(".theme-toggle").addEventListener("click", function () {
   var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
   root.setAttribute("data-theme", next);
