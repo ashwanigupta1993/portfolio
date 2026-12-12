@@ -22,7 +22,7 @@ Then visit http://localhost:8000.
 
 Search `index.html` for `PLACEHOLDER`:
 
-- **Profile photo:** put an image at `assets/profile.jpg` and replace the `AG` avatar `div` with an `<img>` tag.
+- **Profile photo:** `assets/profile.jpg` (a 480px square crop). Replace that file to change the photo.
 - **Project links:** each project card has a "Link: add if available" tag.
 - **Phone number:** it's on the resume but left off the public site on purpose. Uncomment it in the Contact section if you want it shown.
 - **GitHub or other links:** add them in the Contact section.
