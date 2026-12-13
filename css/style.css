@@ -462,3 +462,32 @@ html.has-toc { scroll-padding-top: 64px; }
   .work-item summary::after { position: absolute; right: 0; }
   .work-item summary { position: relative; padding-right: 1.2rem; }
 }
+
+/* Grouped roles under one company in the experience timeline */
+.subroles { list-style: none; margin: 0.6rem 0 0 !important; padding: 0 0 0 0.9rem !important; border-left: 2px solid var(--border); display: grid; gap: 0.9rem; }
+.subrole { margin: 0 !important; }
+.subrole-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.15rem 1rem; }
+.subrole-head h4 { margin: 0; font-size: 0.98rem; font-weight: 600; }
+.subrole-meta { display: inline-flex; flex-wrap: wrap; gap: 0.2rem 0.9rem; font-size: 0.8rem; color: var(--muted); }
+.subrole-meta > span { display: inline-flex; align-items: center; gap: 0.3rem; }
+.sr-icon { width: 13px; height: 13px; flex: 0 0 13px; }
+.subrole .role { margin: 0.15rem 0 0.3rem; font-size: 0.9rem; }
+.subrole ul:not(.tags) li { margin-bottom: 0.15rem !important; font-size: 0.92rem; }
+.subrole .tags { margin-top: 0.4rem; }
+.know-more {
+  display: inline-flex; align-items: center; gap: 0.3rem; margin-top: 0.35rem;
+  font-size: 0.82rem; font-weight: 600; color: var(--accent);
+  padding: 0.15rem 0.6rem; border: 1px solid var(--border); border-radius: 999px;
+}
+.know-more:hover { background: var(--accent-soft); }
+
+/* Company logos in the experience timeline */
+.job-head h3 { display: flex; align-items: center; gap: 0.55rem; }
+.co-logo { width: 28px; height: 28px; flex: 0 0 28px; border-radius: 7px; background: #fff; padding: 3px; object-fit: contain; border: 1px solid var(--border); }
+.job > .know-more { margin-top: 0.5rem; }
+
+/* Experience: logos replace the timeline dots; team size in the meta line */
+.timeline::before, .job::before { display: none; }
+.job { padding-left: 0; }
+.job-head .meta { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.2rem 0.9rem; }
+.team-size { display: inline-flex; align-items: center; gap: 0.3rem; }
