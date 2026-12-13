@@ -1,7 +1,8 @@
 var root = document.documentElement;
 
 // Theme toggle: dark by default, remembers the visitor's choice
-document.querySelector(".theme-toggle").addEventListener("click", function () {
+var themeBtn = document.querySelector(".theme-toggle");
+if (themeBtn) themeBtn.addEventListener("click", function () {
   var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
   root.setAttribute("data-theme", next);
   localStorage.setItem("theme", next);
@@ -10,6 +11,7 @@ document.querySelector(".theme-toggle").addEventListener("click", function () {
 // Sidebar collapse (desktop): icons only when collapsed, remembered
 (function () {
   var btn = document.querySelector(".collapse-toggle");
+  if (!btn) return;
   function sync() {
     var collapsed = root.classList.contains("side-collapsed");
     btn.setAttribute("aria-expanded", String(!collapsed));
@@ -28,6 +30,7 @@ document.querySelector(".theme-toggle").addEventListener("click", function () {
 (function () {
   var toggle = document.querySelector(".menu-toggle");
   var links = document.getElementById("nav-links");
+  if (!toggle || !links) return;
 
   toggle.addEventListener("click", function () {
     var open = links.classList.toggle("open");
@@ -63,4 +66,40 @@ document.querySelector(".theme-toggle").addEventListener("click", function () {
   });
 })();
 
-document.getElementById("year").textContent = new Date().getFullYear();
+// Case-study pages: highlight the sticky in-page nav link for the section in view
+(function () {
+  var tocLinks = Array.prototype.slice.call(document.querySelectorAll(".toc-bar a"));
+  if (!tocLinks.length) return;
+  var sections = tocLinks.map(function (a) { return document.getElementById(a.getAttribute("href").slice(1)); });
+  var bar = document.querySelector(".toc-bar .toc");
+  var locked = -1; // set when a link is clicked, cleared when the reader scrolls themselves
+  function setActive(idx) {
+    tocLinks.forEach(function (a, i) { a.classList.toggle("active", i === idx); });
+    var a = tocLinks[idx];
+    if (bar && a) {
+      var left = a.offsetLeft - bar.offsetLeft;
+      if (left < bar.scrollLeft || left + a.offsetWidth > bar.scrollLeft + bar.clientWidth) bar.scrollLeft = left - 16;
+    }
+  }
+  function update() {
+    if (locked >= 0) return setActive(locked);
+    var idx = 0;
+    var line = window.innerHeight * 0.3;
+    sections.forEach(function (sec, i) { if (sec && sec.getBoundingClientRect().top <= line) idx = i; });
+    // At the very bottom, the last section may never reach the line: highlight it anyway
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) idx = sections.length - 1;
+    setActive(idx);
+  }
+  tocLinks.forEach(function (a, i) {
+    a.addEventListener("click", function () { locked = i; setActive(i); });
+  });
+  ["wheel", "touchstart", "keydown"].forEach(function (ev) {
+    window.addEventListener(ev, function () { locked = -1; }, { passive: true });
+  });
+  window.addEventListener("scroll", update, { passive: true });
+  window.addEventListener("resize", update);
+  update();
+})();
+
+var yearEl = document.getElementById("year");
+if (yearEl) yearEl.textContent = new Date().getFullYear();

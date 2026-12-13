@@ -293,3 +293,172 @@ h1 { font-size: clamp(2.2rem, 5vw, 3.3rem); margin-bottom: 0.2em; }
   .grid, .pillars { grid-template-columns: 1fr; }
   .btn { word-break: break-all; }
 }
+
+/* ---------- Experience case-study pages ---------- */
+.case-link {
+  display: inline-flex; align-items: center; gap: 0.35rem; margin-top: 0.8rem;
+  font-weight: 600; font-size: 0.92rem;
+}
+.case-hero { padding: 1.75rem 0 1.5rem; }
+.case-hero .lead { margin-bottom: 0; }
+.back-link { margin-bottom: 0.9rem !important; }
+.company { display: flex; align-items: center; gap: 0.7rem; font-size: clamp(1.8rem, 4vw, 2.4rem); margin: 0 0 0.25rem; }
+.company-logo { width: 44px; height: 44px; border-radius: 10px; flex: 0 0 44px; }
+.case-hero .title { font-size: 1.1rem; margin-bottom: 0.4rem; }
+.meta-row { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; margin: 0 0 0.9rem !important; }
+.meta-row span { display: inline-flex; align-items: center; gap: 0.4rem; }
+.meta-icon { width: 15px; height: 15px; flex: 0 0 15px; }
+
+/* Compact sections on case-study pages */
+.case .section { padding: 2.25rem 0; }
+.case h2 { font-size: 1.45rem; margin-bottom: 0.4rem; }
+
+/* Sticky in-page navigation */
+html.has-toc { scroll-padding-top: 64px; }
+.toc-bar {
+  position: sticky; top: 0; z-index: 15;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+}
+.toc-bar .toc { margin: 0 auto; padding: 0.55rem 0; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+.toc-bar .toc::-webkit-scrollbar { display: none; }
+.toc a { white-space: nowrap; }
+.toc a.active { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.back-link {
+  display: inline-flex; align-items: center; gap: 0.3rem; margin-bottom: 1.5rem;
+  color: var(--muted); font-size: 0.9rem; font-weight: 500;
+}
+.back-link:hover { color: var(--text); text-decoration: none; }
+.back-link .icon { width: 16px; height: 16px; }
+.toc { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
+.toc a {
+  padding: 0.3rem 0.8rem; border-radius: 999px; font-size: 0.85rem; font-weight: 500;
+  color: var(--text); border: 1px solid var(--border); background: var(--surface);
+}
+.toc a:hover { border-color: var(--accent); text-decoration: none; }
+
+/* Simple icon lists (impact, references) */
+.icon-list { list-style: none; margin: 0.75rem 0 0; padding: 0; display: grid; gap: 0.55rem; }
+.icon-list li { display: flex; align-items: flex-start; gap: 0.75rem; }
+.li-icon {
+  flex: 0 0 28px; width: 28px; height: 28px; padding: 5px; border-radius: 8px;
+  color: var(--accent); background: var(--accent-soft); border: 1px solid var(--border);
+}
+.icon-list li > span, .icon-list li > a { padding-top: 0.15rem; }
+.refs-list .li-icon { flex-basis: 26px; width: 26px; height: 26px; padding: 5px; }
+.refs-list a { font-weight: 500; }
+
+/* Key work as points */
+.work-points { list-style: none; margin: 0.75rem 0 0; padding: 0; display: grid; gap: 1.25rem; }
+.work-item h3 { display: flex; align-items: baseline; gap: 0.6rem; margin: 0 0 0.4rem; font-size: 1.05rem; }
+.work-num { font-size: 0.85rem; font-weight: 800; color: var(--muted); letter-spacing: 0.05em; }
+.cao { list-style: none; margin: 0; padding: 0 0 0 1rem; border-left: 2px solid var(--border); display: grid; gap: 0.3rem; }
+.cao > li { font-size: 0.95rem; }
+.cao-label {
+  display: inline-block; min-width: 6.2rem; margin-right: 0.5rem;
+  font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent);
+}
+.sub-points { margin: 0.4rem 0 0; padding-left: 1.2rem; }
+.sub-points li { margin-bottom: 0.25rem; }
+
+/* Tech stack pins: compact, groups flow inline separated by a thin divider */
+.pin-groups { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem 0.7rem; margin-top: 0.6rem; }
+.pins { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.3rem; }
+.pins + .pins { padding-left: 0.7rem; border-left: 1px solid var(--border); }
+.pin {
+  display: inline-flex; align-items: center; gap: 0.3rem;
+  padding: 0.15rem 0.55rem 0.15rem 0.45rem; border-radius: 999px;
+  background: var(--surface); border: 1px solid var(--border); font-size: 0.76rem; font-weight: 500; line-height: 1.5;
+}
+/* Brand logos tinted to the theme colour via mask */
+.pin-icon {
+  width: 12px; height: 12px; flex: 0 0 12px; background-color: var(--accent);
+  -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat;
+}
+.pin-svg { width: 12px; height: 12px; flex: 0 0 12px; color: var(--accent); }
+
+@media (max-width: 900px) {
+  html.has-toc { scroll-padding-top: 112px; }
+  .toc-bar { top: 60px; }
+}
+@media (max-width: 640px) {
+  .case-hero { padding: 1.5rem 0 1.25rem; text-align: left; }
+  .case .section { padding: 1.75rem 0; }
+  .cao-label { display: block; margin-bottom: 0.1rem; }
+}
+
+/* Compact impact, references and footer on case-study pages */
+.case #impact, .case #references { padding: 1.4rem 0; }
+.case #impact h2, .case #references h2 { font-size: 1.2rem; margin-bottom: 0.2rem; }
+.case .icon-list { gap: 0.3rem; margin-top: 0.5rem; font-size: 0.88rem; line-height: 1.5; }
+.case .icon-list li { gap: 0.55rem; align-items: center; }
+.case .icon-list li > span, .case .icon-list li > a { padding-top: 0; }
+.case .li-icon { flex: 0 0 22px; width: 22px; height: 22px; padding: 4px; border-radius: 6px; }
+.case .refs-list { font-size: 0.85rem; }
+.case .refs-list .li-icon { flex-basis: 20px; width: 20px; height: 20px; padding: 3.5px; }
+.has-toc .footer { padding: 0.8rem 0; font-size: 0.78rem; }
+
+/* Case-study pages: one text size and one section heading style */
+.case { --case-text: 0.9rem; }
+.case .section h2, .case #impact h2, .case #references h2 {
+  font-size: 1.2rem; font-weight: 700; letter-spacing: -0.01em; margin: 0 0 0.5rem;
+}
+.case .section { padding: 1.5rem 0; }
+.case .lead, .case .meta, .case .icon-list, .case .refs-list, .case .cao, .case .cao li,
+.case .sub-points, .case .work-item h3, .case .pin, .case .toc a, .case p, .case li {
+  font-size: var(--case-text);
+}
+.case .work-item h3 { font-weight: 700; }
+.case .case-hero .title { font-size: var(--case-text); font-weight: 600; }
+.case .cao-label, .case .work-num { font-size: 0.7rem; }
+
+/* References: make links look like links */
+.case .refs-list a {
+  color: #3b6fd8; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px;
+}
+.case .refs-list a::after { content: " ↗"; font-size: 0.85em; text-decoration: none; display: inline-block; margin-left: 2px; }
+.case .refs-list a:hover { text-decoration-thickness: 2px; }
+.case .refs-list a:visited { color: #7a5bc7; }
+[data-theme="dark"] .case .refs-list a { color: #7fa8ff; }
+[data-theme="dark"] .case .refs-list a:visited { color: #b49cf0; }
+
+/* Tech stack: one even flow of pins (no per-group dividers that break when wrapping) */
+.case .pin-groups { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.case .pins { display: contents; }
+.case .pins + .pins { padding: 0; border: 0; }
+
+/* Impact stat row */
+.stat-row { display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem; margin: 0.3rem 0 0.7rem; }
+.stat-row div { display: flex; flex-direction: column; line-height: 1.25; }
+.stat-row strong { font-size: 1.2rem; font-weight: 700; color: var(--text); letter-spacing: -0.01em; }
+.stat-row span { font-size: 0.75rem; color: var(--muted); }
+
+/* Collapsible key work */
+.case .work-hint { font-size: 0.78rem; color: var(--muted); margin: -0.2rem 0 0.4rem; }
+.case .work-points { gap: 0.35rem; }
+.work-item details { border-bottom: 1px solid var(--border); padding: 0.45rem 0; }
+.work-item summary {
+  list-style: none; cursor: pointer; display: flex; align-items: baseline; gap: 0.6rem; flex-wrap: wrap;
+  font-size: var(--case-text, 0.9rem);
+}
+.work-item summary::-webkit-details-marker { display: none; }
+.work-item summary::after { content: "+"; margin-left: auto; color: var(--muted); font-weight: 600; }
+.work-item details[open] summary::after { content: "−"; }
+.work-title { font-weight: 700; }
+.work-out { color: var(--muted); }
+.work-out::before { content: "· "; }
+.work-item details .cao { margin-top: 0.45rem; }
+.work-item summary:hover .work-title { text-decoration: underline; text-underline-offset: 3px; }
+
+/* Closing call-to-action */
+.case-cta .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-top: 0.6rem; }
+.case-cta p { color: var(--muted); margin: 0; }
+.back-inline { font-size: 0.85rem; color: var(--muted); margin-left: 0.4rem; }
+.back-inline:hover { color: var(--text); }
+@media (max-width: 640px) {
+  .work-out { flex-basis: 100%; padding-left: 1.6rem; font-size: 0.82rem; }
+  .work-out::before { content: ""; }
+  .work-item summary::after { position: absolute; right: 0; }
+  .work-item summary { position: relative; padding-right: 1.2rem; }
+}
