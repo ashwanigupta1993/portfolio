@@ -101,5 +101,58 @@ if (themeBtn) themeBtn.addEventListener("click", function () {
   update();
 })();
 
+// Skills: icon tiles open one panel at a time (all closed by default).
+// Mouse/trackpad: hovering a tile opens it; the panel stays while the pointer is over the
+// tiles or the panel, and closes shortly after it leaves the Skills area.
+// Touch screens: tap a tile to open it, tap it again (or another tile) to close/switch.
+(function () {
+  var tiles = Array.prototype.slice.call(document.querySelectorAll(".skill-tile"));
+  if (!tiles.length) return;
+  var area = document.getElementById("skills");
+  var canHover = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  var closeTimer = null;
+
+  function show(tile) {
+    tiles.forEach(function (t) {
+      var on = t === tile;
+      t.setAttribute("aria-expanded", on ? "true" : "false");
+      document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+    });
+  }
+
+  tiles.forEach(function (tile) {
+    tile.addEventListener("click", function () {
+      // On hover devices the tile is already open from hovering, so a click keeps it open
+      if (canHover && tile.getAttribute("aria-expanded") === "true") return;
+      show(tile.getAttribute("aria-expanded") === "true" ? null : tile);
+    });
+    if (canHover) {
+      tile.addEventListener("mouseenter", function () { clearTimeout(closeTimer); show(tile); });
+    }
+  });
+
+  if (canHover && area) {
+    var zone = [document.querySelector(".skill-tiles")].concat(Array.prototype.slice.call(document.querySelectorAll(".skill-panel")));
+    zone.forEach(function (el) {
+      el.addEventListener("mouseenter", function () { clearTimeout(closeTimer); });
+      el.addEventListener("mouseleave", function () {
+        clearTimeout(closeTimer);
+        closeTimer = setTimeout(function () { show(null); }, 350);
+      });
+    });
+  }
+  // Escape closes the open panel (keyboard users)
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") show(null); });
+})();
+
+// Work Experience: live duration for current roles (counted like LinkedIn, inclusive of both months)
+document.querySelectorAll(".xp-dur[data-start]").forEach(function (el) {
+  var p = el.getAttribute("data-start").split("-");
+  var now = new Date();
+  var months = (now.getFullYear() - +p[0]) * 12 + (now.getMonth() + 1 - +p[1]) + 1;
+  var y = Math.floor(months / 12), m = months % 12;
+  el.textContent = [y ? y + (y === 1 ? " yr" : " yrs") : "", m ? m + (m === 1 ? " mo" : " mos") : ""].filter(Boolean).join(" ");
+});
+
 var yearEl = document.getElementById("year");
 if (yearEl) yearEl.textContent = new Date().getFullYear();
