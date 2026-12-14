@@ -156,3 +156,43 @@ document.querySelectorAll(".xp-dur[data-start]").forEach(function (el) {
 
 var yearEl = document.getElementById("year");
 if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+// Work Experience: companies show up to the tech line; details open on hover (mouse) or tap/keyboard.
+// Opening never closes another company or scrolls the page, so nothing above the pointer moves.
+(function () {
+  var section = document.getElementById("experience");
+  if (!section) return;
+  var items = Array.prototype.slice.call(section.querySelectorAll(".xp-co"));
+  if (!items.length) return;
+  section.classList.add("xp-collapsible");
+  var canHover = window.matchMedia("(hover: hover) and (pointer: fine)");
+
+  function setOpen(item, open) {
+    var btn = item.querySelector(".xp-toggle");
+    item.classList.toggle("open", open);
+    if (btn) {
+      btn.setAttribute("aria-expanded", String(open));
+      btn.setAttribute("aria-label", (open ? "Hide" : "Show") + " details for " + item.querySelector(".xp-name").textContent.trim());
+    }
+  }
+  function toggle(item) { setOpen(item, !item.classList.contains("open")); }
+
+  items.forEach(function (item) {
+    var timer = null;
+    // Mouse: open after resting briefly on the company (a quick pass-over does nothing)
+    item.addEventListener("mouseenter", function () {
+      if (!canHover.matches || item.classList.contains("open")) return;
+      timer = setTimeout(function () { setOpen(item, true); }, 250);
+    });
+    item.addEventListener("mouseleave", function () { clearTimeout(timer); });
+
+    var btn = item.querySelector(".xp-toggle");
+    if (btn) btn.addEventListener("click", function (e) { e.stopPropagation(); clearTimeout(timer); toggle(item); });
+
+    // Touch: tap the company header (not a link) to open or close
+    item.addEventListener("click", function (e) {
+      if (canHover.matches || e.target.closest("a, .xp-body")) return;
+      toggle(item);
+    });
+  });
+})();

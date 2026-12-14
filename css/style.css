@@ -674,3 +674,123 @@ a.xp-proj:hover { text-decoration: underline; text-underline-offset: 3px; }
 /* Zoom the profile photo a little inside the circle, keeping the face centred */
 .avatar { overflow: hidden; }
 .avatar img { transform: scale(1.25); transform-origin: 50% 38%; }
+
+/* Intro photo: tall panel on the right that fades into the intro towards the text */
+.hero { position: relative; overflow: hidden; }
+.hero > .container { position: relative; z-index: 1; }
+.hero-photo { position: absolute; top: 0; right: 0; bottom: 0; width: 44%; pointer-events: none; }
+.hero-photo img {
+  display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,.35) 18%, rgba(0,0,0,.85) 40%, #000 60%);
+          mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,.35) 18%, rgba(0,0,0,.85) 40%, #000 60%);
+}
+.hero-photo .photo-light { display: none; }
+[data-theme="light"] .hero-photo .photo-light { display: block; }
+[data-theme="light"] .hero-photo .photo-dark { display: none; }
+@media (min-width: 761px) {
+  .hero > .container { width: auto; max-width: 700px; margin-left: clamp(1.25rem, 5vw, 4rem); margin-right: 44%; }
+}
+/* Phones: photo on top, fading down into the text */
+@media (max-width: 760px) {
+  .hero { padding-top: 0; }
+  .hero-photo { position: relative; width: 100%; height: 340px; }
+  .hero-photo img {
+    object-position: 50% 20%;
+    -webkit-mask-image: linear-gradient(to bottom, #000 45%, rgba(0,0,0,.6) 70%, transparent 100%);
+            mask-image: linear-gradient(to bottom, #000 45%, rgba(0,0,0,.6) 70%, transparent 100%);
+  }
+  .hero-inner { margin-top: -3.5rem; }
+}
+
+/* Zoom the intro photo out ~7%; the edge this opens up fades into the background */
+@media (min-width: 761px) {
+  .hero-photo img {
+    transform: scale(0.93); transform-origin: 100% 100%;
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,.35) 18%, rgba(0,0,0,.85) 40%, #000 60%), linear-gradient(to bottom, transparent 0%, #000 14%);
+    -webkit-mask-composite: source-in;
+            mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,.35) 18%, rgba(0,0,0,.85) 40%, #000 60%), linear-gradient(to bottom, transparent 0%, #000 14%);
+            mask-composite: intersect;
+  }
+}
+
+/* Skill panel floats over the page instead of growing the intro */
+.hero { overflow: visible; z-index: 2; }
+.hero-photo { overflow: hidden; }
+.hero-skills { position: relative; }
+.hero-skills .skill-panel {
+  position: absolute; top: calc(100% + 0.4rem); left: 0; right: 0; z-index: 20; margin: 0;
+  border: 1px solid var(--border); box-shadow: 0 18px 40px rgba(0,0,0,.28);
+}
+
+/* Location under the job title */
+.hero .title { margin-bottom: 0.2rem; }
+.hero-loc { display: flex; align-items: center; gap: 0.35rem; margin: 0 0 0.9rem; font-size: 0.88rem; color: var(--muted); }
+.hero-loc svg { width: 15px; height: 15px; flex: 0 0 15px; }
+@media (max-width: 760px) { .hero-loc { justify-content: center; } }
+
+/* Sidebar: profile photo instead of initials, following the theme */
+.brand-mark { overflow: hidden; padding: 0; background: var(--accent-soft); }
+.brand-mark img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; transform: scale(1.6); transform-origin: 50% 30%; }
+.brand-mark .photo-light { display: none; }
+[data-theme="light"] .brand-mark .photo-light { display: block; }
+[data-theme="light"] .brand-mark .photo-dark { display: none; }
+#intro { scroll-margin-top: 0; }
+
+/* Collapse arrow: hidden until needed, part of the photo/name row */
+@media (min-width: 901px) {
+  .side-top { position: relative; }
+  .collapse-toggle {
+    border: 0; background: transparent; box-shadow: none; color: var(--muted);
+    width: 28px; height: 28px; opacity: 0; transition: opacity .15s, color .15s, background .15s;
+  }
+  .sidebar:hover .collapse-toggle, .collapse-toggle:focus-visible { opacity: 1; }
+  .collapse-toggle:hover { color: var(--text); background: var(--accent-soft); }
+
+  /* Collapsed: the arrow sits on top of the photo and only shows when the photo is hovered */
+  :root.side-collapsed .collapse-toggle {
+    position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+    width: 40px; height: 40px; border-radius: 10px; opacity: 0;
+    background: var(--surface); color: var(--text);
+  }
+  :root.side-collapsed .sidebar:hover .collapse-toggle { opacity: 0; }
+  :root.side-collapsed .side-top:hover .collapse-toggle,
+  :root.side-collapsed .collapse-toggle:focus-visible { opacity: 1; }
+}
+
+/* Work Experience: collapsible company details */
+.xp-toggle { display: none; }
+.xp-collapsible .xp-co { cursor: default; }
+.xp-collapsible .xp-toggle {
+  display: grid; place-items: center; position: absolute; top: 4px; right: 0;
+  width: 30px; height: 30px; border: 0; border-radius: 8px; background: transparent; color: var(--muted); cursor: pointer;
+}
+.xp-collapsible .xp-toggle:hover, .xp-collapsible .xp-toggle:focus-visible { color: var(--text); background: var(--accent-soft); }
+.xp-collapsible .xp-toggle svg { width: 18px; height: 18px; transition: transform .25s; }
+.xp-collapsible .xp-co.open .xp-toggle svg { transform: rotate(180deg); }
+.xp-collapsible .xp-name, .xp-collapsible .xp-meta, .xp-collapsible .xp-positions, .xp-collapsible .xp-tech { padding-right: 2.5rem; }
+.xp-collapsible .xp-tech { margin-bottom: 0; }
+.xp-collapsible .xp-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .25s ease; }
+.xp-collapsible .xp-co.open .xp-body { grid-template-rows: 1fr; }
+.xp-collapsible .xp-body-inner { overflow: hidden; min-height: 0; }
+.xp-collapsible .xp-body-inner > :first-child { margin-top: 0.6rem; }
+.xp-collapsible .xp-co.xp-instant .xp-body, .xp-collapsible .xp-co.xp-instant .xp-toggle svg { transition: none; }
+.xp-collapsible .xp-co { margin-bottom: 1.5rem; }
+@media (hover: none), (pointer: coarse) { .xp-collapsible .xp-co { cursor: pointer; } }
+@media (prefers-reduced-motion: reduce) { .xp-collapsible .xp-body, .xp-collapsible .xp-toggle svg { transition: none; } }
+@media print {
+  .xp-collapsible .xp-body { grid-template-rows: 1fr !important; }
+  .xp-collapsible .xp-toggle { display: none; }
+}
+
+/* Floating WhatsApp button, bottom right, muted until hovered */
+.wa-fab {
+  position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 50;
+  display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%;
+  background: var(--surface); border: 1px solid var(--border); color: var(--muted);
+  box-shadow: 0 6px 18px rgba(0,0,0,.22); opacity: .85;
+  transition: color .15s, opacity .15s, transform .15s, border-color .15s;
+}
+.wa-fab .fl-mask { width: 22px; height: 22px; }
+.wa-fab:hover, .wa-fab:focus-visible { color: var(--text); opacity: 1; border-color: var(--accent); transform: translateY(-2px); text-decoration: none; }
+@media (max-width: 640px) { .wa-fab { right: 1rem; bottom: 1rem; width: 44px; height: 44px; } }
+@media print { .wa-fab { display: none; } }
