@@ -4,7 +4,7 @@
   --bg-alt: #f5f7fb;
   --surface: #ffffff;
   --text: #1b2130;
-  --muted: #5b6475;
+  --muted: #4f5868;
   --border: #e3e7ef;
   --accent: #2b3144;
   --accent-soft: rgba(43, 49, 68, 0.08);
@@ -18,7 +18,7 @@
   --bg-alt: #141a23;
   --surface: #18202b;
   --text: #e6e9ef;
-  --muted: #9aa3b2;
+  --muted: #b3bbc8;
   --border: #263040;
   --accent: #c3cad9; /* light counterpart of #2b3144 so it stays visible on dark */
   --accent-soft: rgba(195, 202, 217, 0.12);

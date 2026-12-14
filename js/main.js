@@ -226,3 +226,21 @@ if (yearEl) yearEl.textContent = new Date().getFullYear();
     });
   });
 })();
+
+// Keep the floating WhatsApp button above the footer
+(function () {
+  var fab = document.querySelector(".wa-fab");
+  var foot = document.querySelector("footer");
+  if (!fab || !foot) return;
+  var base = 0, ticking = false;
+  function measure() { fab.style.bottom = ""; base = parseFloat(getComputedStyle(fab).bottom) || 0; }
+  function update() {
+    ticking = false;
+    var overlap = window.innerHeight - foot.getBoundingClientRect().top;
+    fab.style.bottom = overlap > 0 ? (base + overlap) + "px" : "";
+  }
+  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", function () { measure(); update(); });
+  measure(); update();
+})();
