@@ -807,3 +807,14 @@ a.xp-proj:hover { text-decoration: underline; text-underline-offset: 3px; }
 main > .section { padding: 3.25rem 0; }
 #experience .xp-co:last-child, #education .xp-co:last-child { margin-bottom: 0; }
 @media (max-width: 640px) { main > .section { padding: 2.5rem 0; } }
+
+/* Intro: icon-only links */
+.hero-links { list-style: none; margin: 1.1rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.hero-links a {
+  display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%;
+  border: 1px solid var(--border); color: var(--muted); background: transparent;
+  transition: color .15s, border-color .15s, background .15s, transform .15s;
+}
+.hero-links a:hover, .hero-links a:focus-visible { color: var(--text); border-color: var(--accent); background: var(--accent-soft); transform: translateY(-1px); text-decoration: none; }
+.hero-links svg, .hero-links .fl-mask { width: 18px; height: 18px; }
+@media (max-width: 760px) { .hero-links { justify-content: center; } }
