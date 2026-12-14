@@ -112,30 +112,60 @@ if (themeBtn) themeBtn.addEventListener("click", function () {
   var canHover = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   var closeTimer = null;
 
+  var byClick = false;
   function show(tile) {
     tiles.forEach(function (t) {
       var on = t === tile;
       t.setAttribute("aria-expanded", on ? "true" : "false");
       document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
     });
+    if (tile) place(document.getElementById(tile.getAttribute("aria-controls")), byClick);
   }
+
+  // Open the panel above the icons whenever it fits there; otherwise below.
+  // If it fits neither way, a click scrolls it into view (hover never scrolls the page).
+  function place(panel, byClick) {
+    var area = document.querySelector(".hero-skills");
+    var row = document.querySelector(".skill-tiles").getBoundingClientRect();
+    var bar = window.innerWidth <= 900 ? 64 : 0; // fixed top bar on small screens
+    var margin = 12;
+    panel.classList.add("up"); area.classList.add("panel-up");
+    var h = panel.getBoundingClientRect().height;
+    if (h + margin <= row.top - bar) return;
+    panel.classList.remove("up"); area.classList.remove("panel-up");
+    var r = panel.getBoundingClientRect();
+    if (r.bottom > window.innerHeight - margin && byClick) {
+      window.scrollBy({ top: r.bottom - window.innerHeight + margin * 2, behavior: "smooth" });
+    }
+  }
+
+
+  // Any real mouse opens panels on hover, even on touch-screen laptops
+  var lastPointer = canHover ? "mouse" : "touch";
+  document.addEventListener("pointerdown", function (e) { lastPointer = e.pointerType; }, true);
 
   tiles.forEach(function (tile) {
     tile.addEventListener("click", function () {
-      // On hover devices the tile is already open from hovering, so a click keeps it open
-      if (canHover && tile.getAttribute("aria-expanded") === "true") return;
+      // With a mouse the tile is already open from hovering, so a click keeps it open
+      if (lastPointer === "mouse" && tile.getAttribute("aria-expanded") === "true") return;
+      byClick = true;
       show(tile.getAttribute("aria-expanded") === "true" ? null : tile);
+      byClick = false;
     });
-    if (canHover) {
-      tile.addEventListener("mouseenter", function () { clearTimeout(closeTimer); show(tile); });
-    }
+    tile.addEventListener("pointerenter", function (e) {
+      if (e.pointerType !== "mouse") return;
+      lastPointer = "mouse";
+      clearTimeout(closeTimer);
+      if (tile.getAttribute("aria-expanded") !== "true") show(tile);
+    });
   });
 
-  if (canHover && area) {
+  if (area) {
     var zone = [document.querySelector(".skill-tiles")].concat(Array.prototype.slice.call(document.querySelectorAll(".skill-panel")));
     zone.forEach(function (el) {
-      el.addEventListener("mouseenter", function () { clearTimeout(closeTimer); });
-      el.addEventListener("mouseleave", function () {
+      el.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") clearTimeout(closeTimer); });
+      el.addEventListener("pointerleave", function (e) {
+        if (e.pointerType !== "mouse") return;
         clearTimeout(closeTimer);
         closeTimer = setTimeout(function () { show(null); }, 350);
       });

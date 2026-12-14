@@ -794,3 +794,16 @@ a.xp-proj:hover { text-decoration: underline; text-underline-offset: 3px; }
 .wa-fab:hover, .wa-fab:focus-visible { color: var(--text); opacity: 1; border-color: var(--accent); transform: translateY(-2px); text-decoration: none; }
 @media (max-width: 640px) { .wa-fab { right: 1rem; bottom: 1rem; width: 44px; height: 44px; } }
 @media print { .wa-fab { display: none; } }
+
+/* Skill panel opens above the icons when there is no room below */
+.hero-skills .skill-panel.up { top: auto; bottom: calc(100% + 0.4rem); }
+.hero-skills.panel-up .skill-tile[aria-expanded="true"]::after { content: "▴"; bottom: auto; top: -0.45rem; }
+
+/* Location pin inside meta lines */
+.xp-loc { display: inline-flex; align-items: center; gap: 0.25rem; white-space: nowrap; }
+.xp-loc svg { width: 13px; height: 13px; flex: 0 0 13px; }
+
+/* Home page sections: tighter spacing; Education sits on the alternate background */
+main > .section { padding: 3.25rem 0; }
+#experience .xp-co:last-child, #education .xp-co:last-child { margin-bottom: 0; }
+@media (max-width: 640px) { main > .section { padding: 2.5rem 0; } }
