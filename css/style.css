@@ -818,3 +818,154 @@ main > .section { padding: 3.25rem 0; }
 .hero-links a:hover, .hero-links a:focus-visible { color: var(--text); border-color: var(--accent); background: var(--accent-soft); transform: translateY(-1px); text-decoration: none; }
 .hero-links svg, .hero-links .fl-mask { width: 18px; height: 18px; }
 @media (max-width: 760px) { .hero-links { justify-content: center; } }
+
+/* ---------- Skills: tabs with one detail panel ---------- */
+:root { --sk-accent:#1f7d6e; --sk-accent-soft:rgba(31,125,110,.08); --sk-chip:#f5f7fb; }
+[data-theme="dark"] { --sk-accent:#6fcfb4; --sk-accent-soft:rgba(111,207,180,.10); --sk-chip:#0f151e; }
+main > .section.sk-band { background: var(--bg-alt); padding-top: 0.25rem; }
+.hero { padding-bottom: 2.25rem; }
+.sk { --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace; }
+.sk h2 { margin-bottom: 1rem; }
+
+.sk-tabs { position: relative; display: flex; gap: 0.25rem; border-bottom: 1px solid var(--border); overflow-x: auto; scrollbar-width: none; }
+.sk-tabs::-webkit-scrollbar { display: none; }
+.sk-tab {
+  flex: 0 0 auto; font-family: var(--mono); font-size: 0.76rem; letter-spacing: 0.12em; text-transform: uppercase; white-space: nowrap;
+  color: var(--muted); background: none; border: 0; padding: 0.7rem 0.85rem 0.8rem; cursor: pointer; transition: color .2s; }
+.sk-tab:hover { color: var(--text); }
+.sk-tab[aria-selected="true"] { color: var(--sk-accent); }
+.sk-tab:focus-visible { outline: 2px solid var(--sk-accent); outline-offset: -2px; border-radius: 6px; }
+.sk-ind { position: absolute; left: 0; bottom: -1px; height: 2px; width: 0; border-radius: 2px; background: var(--sk-accent);
+  transition: transform .35s cubic-bezier(.2,.7,.2,1), width .35s cubic-bezier(.2,.7,.2,1); }
+
+.sk-panels { display: grid; margin-top: 1.1rem; }
+.sk-panel {
+  grid-area: 1 / 1; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 1.25rem 2.25rem; align-items: start;
+  position: relative; padding: 1.5rem 1.6rem; border-radius: 16px; border: 1px solid var(--border);
+  background: linear-gradient(135deg, var(--sk-accent-soft), transparent 55%), var(--surface);
+  opacity: 0; visibility: hidden; transform: translateY(6px); transition: opacity .3s ease, transform .3s ease, visibility 0s linear .3s; }
+.sk-panel.active { opacity: 1; visibility: visible; transform: none; transition: opacity .35s ease, transform .35s ease, visibility 0s; }
+.sk-panel h3 { margin: 0 0 0.4rem; font-size: 1.3rem; line-height: 1.25; letter-spacing: -0.01em; }
+.sk-panel p { margin: 0; color: var(--muted); }
+
+.sk-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0; padding: 0; list-style: none; align-content: flex-start; }
+.sk-chips li { display: inline-flex; align-items: center; gap: 0.45rem; font-family: var(--mono); font-size: 0.8rem; color: var(--text);
+  background: var(--sk-chip); border: 1px solid var(--border); border-radius: 999px; padding: 0.35rem 0.8rem 0.35rem 0.65rem; }
+.sk-chips .fl-mask { width: 14px; height: 14px; color: var(--muted); }
+.sk-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--muted); margin: 0 0.2rem; }
+
+@media (max-width: 760px) {
+  .sk-tabs { margin-inline: -1.25rem; padding-inline: 1rem; }
+  .sk-panel { grid-template-columns: 1fr; padding: 1.25rem; }
+  .sk-panel h3 { font-size: 1.15rem; }
+}
+@media (prefers-reduced-motion: reduce) { .sk-panel, .sk-ind { transition: none; } }
+@media print {
+  .sk-tabs { display: none; }
+  .sk-panels { gap: 0.75rem; }
+  .sk-panel { grid-area: auto; opacity: 1; visibility: visible; transform: none; }
+}
+
+/* Skills: tools with a logo show the logo only (name on hover and for screen readers) */
+.sk-chips li.sk-ico { width: 40px; height: 40px; padding: 0; justify-content: center; border-radius: 12px; transition: border-color .15s, transform .15s; }
+.sk-chips li.sk-ico .fl-mask { width: 20px; height: 20px; transition: color .15s; }
+.sk-chips li.sk-ico:hover { border-color: var(--sk-accent); transform: translateY(-1px); }
+.sk-chips li.sk-ico:hover .fl-mask { color: var(--text); }
+.sk-chips { align-items: center; }
+
+/* Selected skill tab: soft highlight behind the label as well as the underline */
+.sk-tab { border-radius: 8px 8px 0 0; transition: color .2s, background-color .2s; }
+.sk-tab[aria-selected="true"] { background: var(--sk-accent-soft); }
+
+/* ---------- Skills: match the rest of the site (same accent, font and card style) ---------- */
+:root, [data-theme="dark"] { --sk-accent: var(--accent); --sk-accent-soft: var(--accent-soft); --sk-chip: var(--bg-alt); }
+.sk { --mono: inherit; }
+.sk-tab { font-family: inherit; font-size: 0.92rem; font-weight: 500; letter-spacing: 0; text-transform: none; padding: 0.6rem 0.85rem 0.7rem; }
+.sk-tab[aria-selected="true"] { color: var(--text); }
+.sk-panel { background: var(--surface); border-radius: 12px; box-shadow: var(--shadow); }
+.sk-chips li { font-family: inherit; font-size: 0.85rem; }
+.sk-chips li.sk-ico { border-radius: 10px; }
+@media (max-width: 760px) { .sk-tab { font-size: 0.9rem; } }
+
+/* ---------- Intro icon links: clear hover highlight ---------- */
+.hero-links a { transition: color .15s, border-color .15s, background-color .15s, transform .15s, box-shadow .15s; }
+.hero-links a:hover, .hero-links a:focus-visible {
+  color: var(--bg); background: var(--accent); border-color: var(--accent);
+  transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+}
+
+/* ---------- Tooltips: appear instantly, styled to the theme ---------- */
+[data-tip]:not(.wa-fab) { position: relative; }
+@media (hover: hover) {
+  [data-tip]::after, [data-tip]::before {
+    position: absolute; left: 50%; pointer-events: none; opacity: 0; z-index: 60;
+    transition: opacity .12s ease, transform .12s ease;
+  }
+  [data-tip]::after {
+    content: attr(data-tip); bottom: calc(100% + 10px); transform: translate(-50%, 4px);
+    background: var(--text); color: var(--bg); font-size: 0.75rem; font-weight: 600; line-height: 1; letter-spacing: 0.01em;
+    padding: 0.42rem 0.6rem; border-radius: 7px; white-space: nowrap; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+  }
+  [data-tip]::before {
+    content: ""; bottom: calc(100% + 5px); transform: translate(-50%, 4px);
+    border: 5px solid transparent; border-top-color: var(--text); border-bottom: 0;
+  }
+  [data-tip]:hover::after, [data-tip]:focus-visible::after,
+  [data-tip]:hover::before, [data-tip]:focus-visible::before { opacity: 1; transform: translate(-50%, 0); }
+
+  /* WhatsApp button sits at the screen edge: show its tip on the left */
+  [data-tip-pos="left"]::after { left: auto; right: calc(100% + 10px); bottom: 50%; transform: translate(4px, 50%); }
+  [data-tip-pos="left"]::before { left: auto; right: calc(100% + 5px); bottom: 50%; transform: translate(4px, 50%);
+    border: 5px solid transparent; border-left-color: var(--text); border-right: 0; }
+  [data-tip-pos="left"]:hover::after, [data-tip-pos="left"]:focus-visible::after,
+  [data-tip-pos="left"]:hover::before, [data-tip-pos="left"]:focus-visible::before { transform: translate(0, 50%); }
+}
+
+/* ---------- Intro polish ---------- */
+/* 1. Text starts on the same left edge as the skill tabs and the rest of the page */
+@media (min-width: 761px) {
+  .hero > .container { margin-left: max(1.25rem, calc((100% - 1040px) / 2)); }
+}
+/* 2. Photo fades out at the bottom too (no hard edge; hides the corner mark) */
+@media (min-width: 761px) {
+  .hero-photo img {
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,.35) 18%, rgba(0,0,0,.85) 40%, #000 60%),
+                        linear-gradient(to bottom, transparent 0%, #000 14%, #000 72%, transparent 97%);
+            mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,.35) 18%, rgba(0,0,0,.85) 40%, #000 60%),
+                        linear-gradient(to bottom, transparent 0%, #000 14%, #000 72%, transparent 97%);
+  }
+}
+/* 3. Tagline as plain text, not a pill */
+.hero .side-note { display: block; padding: 0; border: 0; background: none; border-radius: 0;
+  font-size: 0.98rem; font-weight: 400; color: var(--muted); max-width: 60ch; text-wrap: balance; }
+/* 4. One spacing scale: small steps inside the name block, larger steps between groups */
+.hero .eyebrow { margin: 0 0 0.35rem; }
+.hero h1 { margin: 0 0 0.5rem; }
+.hero .title { margin: 0 0 0.45rem; }
+.hero-loc { margin: 0 0 1rem; }
+.hero .side-note { margin: 0 0 1.5rem; }
+.hero-links { margin-top: 0; }
+.hero { padding-top: 5rem; padding-bottom: 1.5rem; }
+main > .section.sk-band { padding-top: 0.5rem; }
+@media (max-width: 760px) {
+  .hero { padding-top: 0; }
+  .hero .side-note { margin-inline: auto; }
+}
+
+/* 5. "Hello, I'm" steps back so the name leads */
+.hero .eyebrow { color: var(--muted); font-weight: 400; font-size: 1rem; letter-spacing: 0.01em; }
+
+/* 6. Intro + skills read as one block: the faded photo runs down behind the tab row,
+      and the skills content sits above it */
+@media (min-width: 761px) {
+  .hero-photo { bottom: -4.5rem; }
+  .sk-band > .container { position: relative; z-index: 3; }
+}
+@media (min-width: 761px) {
+  .hero-photo img {
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,.35) 18%, rgba(0,0,0,.85) 40%, #000 60%),
+                        linear-gradient(to bottom, transparent 0%, #000 14%, #000 58%, transparent 84%);
+            mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,.35) 18%, rgba(0,0,0,.85) 40%, #000 60%),
+                        linear-gradient(to bottom, transparent 0%, #000 14%, #000 58%, transparent 84%);
+  }
+}

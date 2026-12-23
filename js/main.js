@@ -101,78 +101,66 @@ if (themeBtn) themeBtn.addEventListener("click", function () {
   update();
 })();
 
-// Skills: icon tiles open one panel at a time (all closed by default).
-// Mouse/trackpad: hovering a tile opens it; the panel stays while the pointer is over the
-// tiles or the panel, and closes shortly after it leaves the Skills area.
-// Touch screens: tap a tile to open it, tap it again (or another tile) to close/switch.
+// Skills: tabs with one detail panel. Always rotates every 5s; picking a tab restarts the 5s.
 (function () {
-  var tiles = Array.prototype.slice.call(document.querySelectorAll(".skill-tile"));
-  if (!tiles.length) return;
-  var area = document.getElementById("skills");
-  var canHover = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-  var closeTimer = null;
+  var list = document.querySelector(".sk-tabs");
+  if (!list) return;
+  var tabs = Array.prototype.slice.call(list.querySelectorAll(".sk-tab"));
+  var ind = list.querySelector(".sk-ind");
+  var section = document.getElementById("skills");
+  var current = 0, timer = null, inView = false;
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  var byClick = false;
-  function show(tile) {
-    tiles.forEach(function (t) {
-      var on = t === tile;
-      t.setAttribute("aria-expanded", on ? "true" : "false");
-      document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
-    });
-    if (tile) place(document.getElementById(tile.getAttribute("aria-controls")), byClick);
+  function moveIndicator() {
+    var t = tabs[current];
+    ind.style.width = t.offsetWidth + "px";
+    ind.style.transform = "translateX(" + t.offsetLeft + "px)";
   }
-
-  // Open the panel above the icons whenever it fits there; otherwise below.
-  // If it fits neither way, a click scrolls it into view (hover never scrolls the page).
-  function place(panel, byClick) {
-    var area = document.querySelector(".hero-skills");
-    var row = document.querySelector(".skill-tiles").getBoundingClientRect();
-    var bar = window.innerWidth <= 900 ? 64 : 0; // fixed top bar on small screens
-    var margin = 12;
-    panel.classList.add("up"); area.classList.add("panel-up");
-    var h = panel.getBoundingClientRect().height;
-    if (h + margin <= row.top - bar) return;
-    panel.classList.remove("up"); area.classList.remove("panel-up");
-    var r = panel.getBoundingClientRect();
-    if (r.bottom > window.innerHeight - margin && byClick) {
-      window.scrollBy({ top: r.bottom - window.innerHeight + margin * 2, behavior: "smooth" });
+  function select(i, focus) {
+    current = i;
+    tabs.forEach(function (t, k) {
+      var on = k === i, panel = document.getElementById(t.getAttribute("aria-controls"));
+      t.setAttribute("aria-selected", on ? "true" : "false");
+      t.tabIndex = on ? 0 : -1;
+      panel.classList.toggle("active", on);
+      if (on) { panel.removeAttribute("aria-hidden"); panel.removeAttribute("inert"); }
+      else { panel.setAttribute("aria-hidden", "true"); panel.setAttribute("inert", ""); }
+    });
+    moveIndicator();
+    // phones: slide the tab strip so the selected tab sits at the left edge (as far as the strip allows);
+    // scrolls only the strip sideways, never the page
+    var t = tabs[i];
+    if (list.scrollWidth > list.clientWidth + 1) {
+      var pad = parseFloat(getComputedStyle(list).paddingLeft) || 0;
+      var left = Math.max(0, t.offsetLeft - pad);
+      if (list.scrollTo) list.scrollTo({ left: left, behavior: reduce ? "auto" : "smooth" });
+      else list.scrollLeft = left;
     }
+    if (focus) t.focus({ preventScroll: true });
+  }
+  function run() {
+    clearInterval(timer); timer = null;
+    if (reduce || !inView || document.hidden) return;
+    timer = setInterval(function () { select((current + 1) % tabs.length); }, 5000);
   }
 
-
-  // Any real mouse opens panels on hover, even on touch-screen laptops
-  var lastPointer = canHover ? "mouse" : "touch";
-  document.addEventListener("pointerdown", function (e) { lastPointer = e.pointerType; }, true);
-
-  tiles.forEach(function (tile) {
-    tile.addEventListener("click", function () {
-      // With a mouse the tile is already open from hovering, so a click keeps it open
-      if (lastPointer === "mouse" && tile.getAttribute("aria-expanded") === "true") return;
-      byClick = true;
-      show(tile.getAttribute("aria-expanded") === "true" ? null : tile);
-      byClick = false;
-    });
-    tile.addEventListener("pointerenter", function (e) {
-      if (e.pointerType !== "mouse") return;
-      lastPointer = "mouse";
-      clearTimeout(closeTimer);
-      if (tile.getAttribute("aria-expanded") !== "true") show(tile);
+  tabs.forEach(function (t, i) {
+    t.addEventListener("click", function () { select(i); run(); });
+    t.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") { select(i); run(); } });
+    t.addEventListener("keydown", function (e) {
+      var n = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      if (e.key === "Home") n = -current; else if (e.key === "End") n = tabs.length - 1 - current;
+      if (n === undefined) return;
+      e.preventDefault(); select((current + n + tabs.length) % tabs.length, true); run();
     });
   });
-
-  if (area) {
-    var zone = [document.querySelector(".skill-tiles")].concat(Array.prototype.slice.call(document.querySelectorAll(".skill-panel")));
-    zone.forEach(function (el) {
-      el.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") clearTimeout(closeTimer); });
-      el.addEventListener("pointerleave", function (e) {
-        if (e.pointerType !== "mouse") return;
-        clearTimeout(closeTimer);
-        closeTimer = setTimeout(function () { show(null); }, 350);
-      });
-    });
+  document.addEventListener("visibilitychange", run);
+  window.addEventListener("resize", moveIndicator);
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (es) { inView = es[0].isIntersecting; run(); }, { threshold: 0.4 }).observe(section);
   }
-  // Escape closes the open panel (keyboard users)
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape") show(null); });
+  select(0);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(moveIndicator);
 })();
 
 // Work Experience: live duration for current roles (counted like LinkedIn, inclusive of both months)
