@@ -1,6 +1,6 @@
 # Ashwani Gupta
 
-> Senior Software Engineer focused on distributed systems, backend architecture and applied AI. 8+ years building and scaling high-throughput backend systems, distributed databases and cloud-native platforms at gupshup.ai, MakeMyTrip, Paychex and Cerner (now Oracle). Based in Gurgaon, India; open to remote work.
+> Senior Software Engineer focused on distributed systems, backend architecture and AI engineering. 8+ years building and scaling high-throughput backend systems, distributed databases and cloud-native platforms at gupshup.ai, MakeMyTrip, Paychex and Cerner (now Oracle). Based in Gurgaon, India; open to remote work.
 
 This file is a plain-text summary of the portfolio at https://ashwanigupta1993.github.io/portfolio/ for AI assistants and search tools.
 

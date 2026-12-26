@@ -1349,3 +1349,10 @@ main.case ~ .footer .footer-cta { display: none; }
 }
 .sc-logo-gen { display: grid; place-items: center; background: var(--accent-soft); color: var(--muted); padding: 3px; }
 .sc-logo-gen svg { width: 100%; height: 100%; }
+.hero-stack li + li::before { content: none; }
+.hero-stack li:not(:last-child)::after { content: "·"; margin: 0 0.5rem; opacity: 0.7; }
+
+/* ---------- Skills merged with Engineering at scale: text + tools left, achievements right ---------- */
+.sk-merged { grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.25fr); align-content: start; }
+.sk-merged .sk-text .sk-chips { margin-top: 1.1rem; }
+@media (max-width: 760px) { .sk-merged { grid-template-columns: 1fr; } }
