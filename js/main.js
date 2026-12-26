@@ -101,13 +101,13 @@ if (themeBtn) themeBtn.addEventListener("click", function () {
   update();
 })();
 
-// Skills: tabs with one detail panel. Always rotates every 5s; picking a tab restarts the 5s.
-(function () {
-  var list = document.querySelector(".sk-tabs");
-  if (!list) return;
+// Tab groups (Skills, Engineering at scale): one detail panel at a time. Each group rotates on its own
+// timer (data-interval on .sk-tabs, default 3s) while it is on screen; picking a tab restarts the timer.
+document.querySelectorAll(".sk-tabs").forEach(function (list) {
   var tabs = Array.prototype.slice.call(list.querySelectorAll(".sk-tab"));
   var ind = list.querySelector(".sk-ind");
-  var section = document.getElementById("skills");
+  var section = list.closest("section") || list;
+  var every = parseInt(list.getAttribute("data-interval"), 10) || 3000;
   var current = 0, timer = null, inView = false;
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -141,7 +141,7 @@ if (themeBtn) themeBtn.addEventListener("click", function () {
   function run() {
     clearInterval(timer); timer = null;
     if (reduce || !inView || document.hidden) return;
-    timer = setInterval(function () { select((current + 1) % tabs.length); }, 3000);
+    timer = setInterval(function () { select((current + 1) % tabs.length); }, every);
   }
 
   tabs.forEach(function (t, i) {
@@ -161,7 +161,7 @@ if (themeBtn) themeBtn.addEventListener("click", function () {
   }
   select(0);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(moveIndicator);
-})();
+});
 
 // Work Experience: live duration for current roles (counted like LinkedIn, inclusive of both months)
 document.querySelectorAll(".xp-dur[data-start]").forEach(function (el) {
@@ -220,7 +220,7 @@ if (yearEl) yearEl.textContent = new Date().getFullYear();
   if (!("IntersectionObserver" in window)) return;
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   var els = document.querySelectorAll(
-    "main > .section .kicker, main > .section h2, #experience .xp-co, #education .edu, " +
+    "main > .section h2, #scale .sk-panels, #experience .xp-co, #education .edu, " +
     "main.case > .section > .container > *, .footer-inner"
   );
   if (!els.length) return;

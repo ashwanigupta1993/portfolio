@@ -1,6 +1,6 @@
 # Ashwani Gupta
 
-> Senior Software Engineer with 8+ years building secure, reliable, scalable backend systems at gupshup.ai, MakeMyTrip, Paychex and Cerner (now Oracle). Based in Gurgaon, India; open to remote work.
+> Senior Software Engineer focused on distributed systems, backend architecture and applied AI. 8+ years building and scaling high-throughput backend systems, distributed databases and cloud-native platforms at gupshup.ai, MakeMyTrip, Paychex and Cerner (now Oracle). Based in Gurgaon, India; open to remote work.
 
 This file is a plain-text summary of the portfolio at https://ashwanigupta1993.github.io/portfolio/ for AI assistants and search tools.
 
@@ -12,22 +12,33 @@ This file is a plain-text summary of the portfolio at https://ashwanigupta1993.g
 - Email: ashwanigupta9830@gmail.com
 - Resume (PDF): https://ashwanigupta1993.github.io/portfolio/assets/Ashwani-Gupta-Resume.pdf
 
+## Engineering at scale
+
+- 48K TPS: distributed database benchmark on AWS EC2 (PhotonDB, gupshup.ai)
+- $24K/month: EC2 savings from the multi-tenant re-architecture (Convomate, gupshup.ai)
+- About 40% lower AWS bill after moving to Kubernetes on EKS (Convomate, gupshup.ai)
+- 20K+ agents serving 1M+ customers through the query allocation platform (MakeMyTrip)
+- 1,000+ events/sec through the Kafka event execution framework (MakeMyTrip)
+- 50+ lab medical devices integrated with the EMR (Cerner)
+
 ## Skills
 
+- Distributed systems and backend architecture: Java 21, Kafka, RabbitMQ, Zookeeper, Thrift, gRPC
+- Cloud-native infrastructure and scalability: AWS, EKS, Kubernetes, Helm, Docker, Apache Camel
+- AI, LLMs and agentic applications: OpenAI models, LiteLLM, MCP, Trino
+- Reliability and observability: OpenTelemetry, Grafana, Graylog, chaos testing, load testing
 - Full-stack software development: Java, Spring Boot, Node.js, React, Python, MySQL, Redis
-- AI integration: OpenAI models, LiteLLM, MCP, Trino
-- Distributed systems and architecture: Java 21, Kafka, RabbitMQ, Zookeeper, Thrift, gRPC
-- Cloud, containers and cost: AWS, EKS, Kubernetes, Helm, Docker, Apache Camel
-- Security and reliability: OpenTelemetry, Grafana, Graylog, chaos testing, load testing
 - Delivery and upkeep: Git, Gradle, Maven, TDD
 - Working with people: requirements, code reviews, mentoring, hackathons
 
 ## Work experience
 
 - gupshup.ai, Gurgaon (Jul 2023 – present): Senior Software Engineer II (Jun 2025 – present), Senior Software Engineer I (Jul 2023 – Jun 2025).
-  - Convomate: re-architected the platform from single-tenant to multi-tenant with auto scaling, saving $24K/month on EC2; moved it to Kubernetes and Helm on EKS, cutting the AWS bill about 40%; built a self-configuring Apache Camel routing layer for 30% faster onboarding, with 99% test coverage and OpenTelemetry tracing.
-  - Ethereal: natural-language analytics on gupshup.ai's data lake using OpenAI models, with a Trino query layer and tenant-safe access for customers in 40+ countries.
-  - PhotonDB: took the in-house database from single-node to multi-node with sharding, replication and automatic failover, reaching 48K TPS on AWS EC2 (team of 4).
+  - Convomate: re-architected a single-tenant platform into a multi-tenant one with auto scaling, cutting EC2 costs by $24K/month.
+  - Convomate: moved production workloads to Kubernetes on AWS EKS with Helm, reducing the overall AWS bill by about 40%.
+  - Convomate: built a self-configuring Apache Camel routing layer, making new customer onboarding 30% faster; added OpenTelemetry tracing and automated testing, reaching 99% test coverage.
+  - PhotonDB: co-engineered the move of an in-house database from a single node to a distributed system with horizontal sharding, replication and automatic failover (team of 4); reached 48,000 transactions per second in AWS EC2 benchmarks.
+  - Ethereal: built an AI-powered analytics platform where customers query their data in plain language, integrating OpenAI models with a Trino query layer and tenant-isolated data access for customers in 40+ countries.
   - Runner-up, company hackathon (Jan 2025).
 - MakeMyTrip, Gurgaon (Mar 2022 – Jul 2023): Senior Software Engineer I, CRM.
   - Designed and built an automated customer-query-to-agent allocation framework used by 20K+ agents serving 1M+ customers.
