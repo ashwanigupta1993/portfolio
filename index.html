@@ -3,12 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-/9d//9LHNIjkJuPtpX8z0bT4dOohMuduzr49NSUL/G4='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Ashwani Gupta · Senior Software Engineer</title>
   <meta name="description" content="Senior Software Engineer with 8+ years building secure, reliable, scalable systems at gupshup.ai, MakeMyTrip, Paychex and Cerner (Oracle). Gurgaon, India · Remote." />
+  <meta name="author" content="Ashwani Gupta" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="canonical" href="https://ashwanigupta1993.github.io/portfolio/" />
+  <link rel="alternate" type="text/plain" href="llms.txt" title="Plain-text summary for AI assistants" />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
-  <meta name="theme-color" content="#0f131a" />
+  <meta name="theme-color" content="#0f131a" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#f5f7fb" media="(prefers-color-scheme: light)" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Ashwani Gupta" />
   <meta property="og:title" content="Ashwani Gupta · Senior Software Engineer" />
@@ -24,7 +30,81 @@
   <meta name="twitter:title" content="Ashwani Gupta · Senior Software Engineer" />
   <meta name="twitter:description" content="Senior Software Engineer with 8+ years building secure, reliable, scalable systems at gupshup.ai, MakeMyTrip, Paychex and Cerner (Oracle). Gurgaon, India · Remote." />
   <meta name="twitter:image" content="https://ashwanigupta1993.github.io/portfolio/assets/og-image.jpg" />
-  <link rel="stylesheet" href="css/style.css?v=83" />
+  <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://ashwanigupta1993.github.io/portfolio/#website",
+        "url": "https://ashwanigupta1993.github.io/portfolio/",
+        "name": "Ashwani Gupta",
+        "inLanguage": "en"
+      },
+      {
+        "@type": "ProfilePage",
+        "@id": "https://ashwanigupta1993.github.io/portfolio/#profile",
+        "url": "https://ashwanigupta1993.github.io/portfolio/",
+        "name": "Ashwani Gupta · Senior Software Engineer",
+        "isPartOf": {
+          "@id": "https://ashwanigupta1993.github.io/portfolio/#website"
+        },
+        "mainEntity": {
+          "@id": "https://ashwanigupta1993.github.io/portfolio/#person"
+        },
+        "dateModified": "2026-12-26"
+      },
+      {
+        "@type": "Person",
+        "@id": "https://ashwanigupta1993.github.io/portfolio/#person",
+        "name": "Ashwani Gupta",
+        "url": "https://ashwanigupta1993.github.io/portfolio/",
+        "image": "https://ashwanigupta1993.github.io/portfolio/assets/profile-light.jpg",
+        "jobTitle": "Senior Software Engineer",
+        "description": "Senior Software Engineer with 8+ years building secure, reliable, scalable systems.",
+        "worksFor": {
+          "@type": "Organization",
+          "name": "gupshup.ai",
+          "url": "https://www.gupshup.ai"
+        },
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Gurgaon",
+          "addressCountry": "IN"
+        },
+        "alumniOf": [
+          {
+            "@type": "CollegeOrUniversity",
+            "name": "Vellore Institute of Technology"
+          },
+          {
+            "@type": "CollegeOrUniversity",
+            "name": "The Heritage Academy"
+          }
+        ],
+        "knowsAbout": [
+          "Java",
+          "Spring Boot",
+          "Distributed systems",
+          "Microservices",
+          "Kafka",
+          "RabbitMQ",
+          "Kubernetes",
+          "AWS",
+          "Multi-tenant SaaS",
+          "LLM integration",
+          "OpenTelemetry"
+        ],
+        "sameAs": [
+          "https://www.linkedin.com/in/ashwani-gupta-34a938116/",
+          "https://github.com/ashwanigupta1993",
+          "https://leetcode.com/u/ashwanigupta30/"
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="stylesheet" href="css/style.css?v=84" />
   <script>
     // Dark by default; apply saved theme and sidebar state before paint to avoid a flash
     (function () {
@@ -67,10 +147,7 @@
           <p class="hero-loc"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>Gurgaon, India · Remote</span></p>
           <p class="side-note">Building software that is secure · reliable · scalable · available 24/7</p>
           <ul class="hero-links" aria-label="Links">
-            <li><a href="https://www.linkedin.com/in/ashwani-gupta-34a938116/" target="_blank" rel="noopener" aria-label="LinkedIn" data-tip="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a></li>
-            <li><a href="https://github.com/ashwanigupta1993" target="_blank" rel="noopener" aria-label="GitHub" data-tip="GitHub"><span class="fl-mask" style="--icon:url(../assets/icons/github.svg)" aria-hidden="true"></span></a></li>
-            <li><a href="https://leetcode.com/u/ashwanigupta30/" target="_blank" rel="noopener" aria-label="LeetCode" data-tip="LeetCode"><span class="fl-mask" style="--icon:url(../assets/icons/leetcode.svg)" aria-hidden="true"></span></a></li>
-            <li><a href="mailto:ashwanigupta9830@gmail.com" aria-label="Email" data-tip="Email"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><polyline points="3 7 12 13 21 7"/></svg></a></li>
+            <li><a class="hero-cta" href="mailto:ashwanigupta9830@gmail.com">Say hello <span aria-hidden="true">→</span></a></li>
             <li><a href="assets/Ashwani-Gupta-Resume.pdf" download aria-label="Download resume" data-tip="Download resume"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><polyline points="7 10 12 15 17 10"/><path d="M5 21h14"/></svg></a></li>
           </ul>
         </div>
@@ -78,8 +155,9 @@
     </section>
 
     <!-- SKILLS (part of the intro band) -->
-    <section id="skills" class="section sk-band" aria-label="Skills">
+    <section id="skills" class="section sk-band" aria-labelledby="skills-title">
       <div class="container sk">
+        <h2 id="skills-title" class="visually-hidden">Skills</h2>
         <div class="sk-tabs" role="tablist" aria-label="Skill areas">
           <button class="sk-tab" type="button" role="tab" id="sk-tab-fullstack" aria-controls="sk-panel-fullstack" aria-selected="true" tabindex="0">Full-stack</button>
           <button class="sk-tab" type="button" role="tab" id="sk-tab-ai" aria-controls="sk-panel-ai" aria-selected="false" tabindex="-1">AI &amp; LLMs</button>
@@ -151,35 +229,49 @@
       <div class="container">
         <h2>Work Experience</h2>
         <ol class="xp">
-          <li class="xp-co open">
-            <img class="xp-logo" src="assets/logos/gupshup.png" alt="gupshup.ai logo" width="40" height="40" loading="lazy" />
-            <h3 class="xp-name">gupshup.ai</h3>
+          <li class="xp-co open is-current">
+            <div class="xp-head">
+              <img class="xp-logo" src="assets/logos/gupshup.png" alt="gupshup.ai logo" width="40" height="40" loading="lazy" />
+              <div>
+                <h3 class="xp-name">gupshup.ai <span class="xp-badge">Current</span></h3>
+                <p class="xp-meta">Jul 2023 – Present · <span class="xp-dur" data-start="2023-07"></span> · <span class="xp-loc"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Gurgaon, India</span></p>
+              </div>
+            </div>
             <button class="xp-toggle" type="button" aria-expanded="true" aria-controls="xp-body-0" aria-label="Hide details for gupshup.ai"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></button>
-            <p class="xp-meta">Jul 2023 – Present · <span class="xp-dur" data-start="2023-07"></span> · <span class="xp-loc"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Gurgaon, India</span></p>
-            <p class="xp-positions">Senior Software Engineer II (Jun 2025 – Present) · Senior Software Engineer I (Jul 2023 – Jun 2025)</p>
-            <p class="xp-tech"><span class="visually-hidden">Tech: </span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg><span>Java · Spring Boot · RabbitMQ · MySQL · Redis · LiteLLM · MCP · Node.js · React</span></p>
+            <ul class="xp-tree" aria-label="Roles"><li><span class="xp-role">Senior Software Engineer II</span><span class="xp-when">Jun 2025 – Present</span></li><li><span class="xp-role">Senior Software Engineer I</span><span class="xp-when">Jul 2023 – Jun 2025</span></li></ul>
+            <ul class="xp-chips" aria-label="Tech"><li>Java</li><li>Spring Boot</li><li>RabbitMQ</li><li>MySQL</li><li>Redis</li><li>LiteLLM</li><li>MCP</li><li>Node.js</li><li>React</li></ul>
             <div class="xp-body" id="xp-body-0">
               <div class="xp-body-inner">
-            <ul class="xp-points">
+                <div class="xp-impact">
+                  <p class="xp-impact-label">Highlights</p>
+                  <ul class="xp-points">
               <li><a class="xp-proj" href="experience/gupshup.html" title="Know more about Convomate">Convomate <span aria-hidden="true">↗</span></a>: Re-architected the platform from single-tenant to multi-tenant with auto scaling, <strong>saving $24K/month on EC2</strong>, and moved it to Kubernetes and Helm on EKS, <strong>cutting the AWS bill ~40%</strong>. Built a self-configuring Apache Camel routing layer for <strong>30% faster onboarding</strong>, with <strong>99%</strong> test coverage and OpenTelemetry tracing.</li>
               <li><!-- DRAFT: placeholder details for Ethereal; edit this bullet. --><a class="xp-proj" href="experience/ethereal.html" title="Know more about Ethereal (AI analytics)">Ethereal (AI analytics) <span aria-hidden="true">↗</span></a>: Built natural-language analytics on gupshup.ai's data lake using OpenAI models, with a Trino query layer and tenant-safe access for customers in <strong>40+ countries</strong>.</li>
               <li><a class="xp-proj" href="experience/photondb.html" title="Know more about PhotonDB (distributed database)">PhotonDB (distributed database) <span aria-hidden="true">↗</span></a>: Took the in-house database from single-node to multi-node with sharding, replication and automatic failover, reaching <strong>48K TPS on AWS EC2</strong> (team of 4).</li>
             </ul>
             <ul class="xp-awards" aria-label="Awards">
               <li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 8 5-3 5 3-1.5-8"/></svg><span>Runner-up, company hackathon · Jan 2025</span></li>
-            </ul>              </div>
+            </ul>
+                </div>
+              </div>
             </div>
           </li>
           <li class="xp-co">
-            <img class="xp-logo" src="assets/logos/makemytrip.png" alt="MakeMyTrip logo" width="40" height="40" loading="lazy" />
-            <h3 class="xp-name">MakeMyTrip</h3>
+            <div class="xp-head">
+              <img class="xp-logo" src="assets/logos/makemytrip.png" alt="MakeMyTrip logo" width="40" height="40" loading="lazy" />
+              <div>
+                <h3 class="xp-name">MakeMyTrip</h3>
+                <p class="xp-meta">Mar 2022 – Jul 2023 · <span class="xp-dur">1 yr 5 mos</span> · <span class="xp-loc"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Gurgaon, India</span></p>
+              </div>
+            </div>
             <button class="xp-toggle" type="button" aria-expanded="false" aria-controls="xp-body-1" aria-label="Show details for MakeMyTrip"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></button>
-            <p class="xp-meta">Mar 2022 – Jul 2023 · <span class="xp-dur">1 yr 5 mos</span> · <span class="xp-loc"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Gurgaon, India</span></p>
-            <p class="xp-positions">Senior Software Engineer I · CRM</p>
-            <p class="xp-tech"><span class="visually-hidden">Tech: </span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg><span>Java · Spring Boot · Kafka · Redis · MySQL</span></p>
+            <ul class="xp-tree" aria-label="Roles"><li><span class="xp-role">Senior Software Engineer I</span><span class="xp-when">CRM</span></li></ul>
+            <ul class="xp-chips" aria-label="Tech"><li>Java</li><li>Spring Boot</li><li>Kafka</li><li>Redis</li><li>MySQL</li></ul>
             <div class="xp-body" id="xp-body-1">
               <div class="xp-body-inner">
-            <ul class="xp-points">
+                <div class="xp-impact">
+                  <p class="xp-impact-label">Highlights</p>
+                  <ul class="xp-points">
               <li><a class="xp-proj" href="experience/makemytrip.html" title="Know more about Agent allocation">Agent allocation <span aria-hidden="true">↗</span></a>: Designed and built a fully automated customer-query-to-agent allocation framework, used by <strong>20K+ agents</strong> serving <strong>1M+ customers</strong>.</li>
               <li>Built an <strong>event execution framework</strong> on Kafka handling <strong>1,000+ events/sec</strong>.</li>
               <li>Integrated <strong>IVR call merge</strong> (customer–agent–partner) using Avaya's enterprise frameworks.</li>
@@ -188,37 +280,55 @@
               <li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 8 5-3 5 3-1.5-8"/></svg><span>Go Tripper of the Month · May 2022</span></li>
               <li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 8 5-3 5 3-1.5-8"/></svg><span>Super Starter of the Quarter · Q1 2022</span></li>
               <li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 8 5-3 5 3-1.5-8"/></svg><span>Smart Developer Award · Q3 2022</span></li>
-            </ul>              </div>
+            </ul>
+                </div>
+              </div>
             </div>
           </li>
           <li class="xp-co">
-            <img class="xp-logo" src="assets/logos/paychex.png" alt="Paychex logo" width="40" height="40" loading="lazy" />
-            <h3 class="xp-name">Paychex</h3>
+            <div class="xp-head">
+              <img class="xp-logo" src="assets/logos/paychex.png" alt="Paychex logo" width="40" height="40" loading="lazy" />
+              <div>
+                <h3 class="xp-name">Paychex</h3>
+                <p class="xp-meta">Sep 2021 – Mar 2022 · <span class="xp-dur">7 mos</span> · <span class="xp-loc"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Bangalore, India</span></p>
+              </div>
+            </div>
             <button class="xp-toggle" type="button" aria-expanded="false" aria-controls="xp-body-2" aria-label="Show details for Paychex"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></button>
-            <p class="xp-meta">Sep 2021 – Mar 2022 · <span class="xp-dur">7 mos</span> · <span class="xp-loc"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Bangalore, India</span></p>
-            <p class="xp-positions">Software Engineer II · Flex</p>
-            <p class="xp-tech"><span class="visually-hidden">Tech: </span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg><span>Java · Gradle · Microservices · TDD</span></p>
+            <ul class="xp-tree" aria-label="Roles"><li><span class="xp-role">Software Engineer II</span><span class="xp-when">Flex</span></li></ul>
+            <ul class="xp-chips" aria-label="Tech"><li>Java</li><li>Gradle</li><li>Microservices</li><li>TDD</li></ul>
             <div class="xp-body" id="xp-body-2">
               <div class="xp-body-inner">
-            <ul class="xp-points">
+                <div class="xp-impact">
+                  <p class="xp-impact-label">Highlights</p>
+                  <ul class="xp-points">
               <li>Built microservices that fetch <strong>tax rates from US federal agencies</strong> for the Flex payroll product.</li>
-            </ul>              </div>
+            </ul>
+                </div>
+              </div>
             </div>
           </li>
           <li class="xp-co">
-            <img class="xp-logo" src="assets/logos/oracle.png" alt="Oracle logo" width="40" height="40" loading="lazy" />
-            <h3 class="xp-name">Cerner Corporation (now Oracle)</h3>
+            <div class="xp-head">
+              <img class="xp-logo" src="assets/logos/oracle.png" alt="Oracle logo" width="40" height="40" loading="lazy" />
+              <div>
+                <h3 class="xp-name">Cerner Corporation (now Oracle)</h3>
+                <p class="xp-meta">Jun 2018 – Sep 2021 · <span class="xp-dur">3 yrs 4 mos</span> · <span class="xp-loc"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Bangalore, India</span></p>
+              </div>
+            </div>
             <button class="xp-toggle" type="button" aria-expanded="false" aria-controls="xp-body-3" aria-label="Show details for Cerner Corporation (now Oracle)"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></button>
-            <p class="xp-meta">Jun 2018 – Sep 2021 · <span class="xp-dur">3 yrs 4 mos</span> · <span class="xp-loc"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Bangalore, India</span></p>
-            <p class="xp-positions">Software Engineer II · Software Engineer I · Intern · Device Integration</p>
-            <p class="xp-tech"><span class="visually-hidden">Tech: </span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg><span>Java · Maven · Microservices · TDD</span></p>
+            <ul class="xp-tree" aria-label="Roles"><li><span class="xp-role">Software Engineer II</span></li><li><span class="xp-role">Software Engineer I</span></li><li><span class="xp-role">Intern</span><span class="xp-when">Device Integration</span></li></ul>
+            <ul class="xp-chips" aria-label="Tech"><li>Java</li><li>Maven</li><li>Microservices</li><li>TDD</li></ul>
             <div class="xp-body" id="xp-body-3">
               <div class="xp-body-inner">
-            <ul class="xp-points">
+                <div class="xp-impact">
+                  <p class="xp-impact-label">Highlights</p>
+                  <ul class="xp-points">
               <li>Subject-matter expert in <strong>medical device driver development</strong> for the Device Integration team.</li>
               <li>Built <strong>50+ lab medical device integrations</strong> with the EMR for hospitals in Kansas City, the UAE and Sydney.</li>
               <li>Integrated <strong>2 bedside device gateways</strong> connecting <strong>100+ bedside devices</strong> (Kansas City, UAE).</li>
-            </ul>              </div>
+            </ul>
+                </div>
+              </div>
             </div>
           </li>
         </ol>
@@ -226,7 +336,7 @@
     </section>
 
     <!-- EDUCATION + AWARDS -->
-    <section id="education" class="section alt">
+    <section id="education" class="section">
       <div class="container">
         <h2>Education</h2>
         <ol class="xp edu">
@@ -234,26 +344,19 @@
             <a class="xp-logo-link" href="https://www.linkedin.com/school/400138/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img class="xp-logo" src="assets/logos/vit.png" alt="" width="40" height="40" loading="lazy" /></a>
             <h3 class="xp-name"><a href="https://www.linkedin.com/school/400138/" target="_blank" rel="noopener" title="Vellore Institute of Technology on LinkedIn">Vellore Institute of Technology <span class="xp-ext" aria-hidden="true">↗</span></a></h3>
             <p class="xp-meta">2016 – 2018 · <span class="xp-loc"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Vellore, India</span></p>
-            <ul class="xp-points">
-              <li><strong>Master of Computer Applications (MCA)</strong> · CGPA 8.61 · 2018</li>
-            </ul>
+            <div class="edu-detail"><p class="edu-degree">Master of Computer Applications (MCA)</p><div class="edu-stats"><div class="edu-stat"><span class="edu-num">8.61</span><span class="edu-lbl">CGPA</span></div></div></div>
           </li>
           <li class="xp-co">
             <a class="xp-logo-link" href="https://www.linkedin.com/school/the-heritage-academy/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img class="xp-logo" src="assets/logos/heritage.png" alt="" width="40" height="40" loading="lazy" /></a>
             <h3 class="xp-name"><a href="https://www.linkedin.com/school/the-heritage-academy/" target="_blank" rel="noopener" title="The Heritage Academy on LinkedIn">The Heritage Academy <span class="xp-ext" aria-hidden="true">↗</span></a></h3>
-            <p class="xp-meta">2013 – 2016 · <span class="xp-loc"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Kolkata, India</span> · West Bengal University of Technology</p>
-            <ul class="xp-points">
-              <li><strong>Bachelor of Computer Applications (BCA)</strong> · CGPA 8.24 · 2016</li>
-            </ul>
+            <p class="xp-meta">2013 – 2016 · <span class="xp-loc"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Kolkata, India</span></p>
+            <div class="edu-detail"><p class="edu-degree">Bachelor of Computer Applications (BCA)</p><p class="edu-sub">West Bengal University of Technology</p><div class="edu-stats"><div class="edu-stat"><span class="edu-num">8.24</span><span class="edu-lbl">CGPA</span></div></div></div>
           </li>
           <li class="xp-co">
-            <a class="xp-logo-link" href="https://www.linkedin.com/school/julien-day-school-kolkata/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><span class="xp-logo xp-logo-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></span></a>
+            <a class="xp-logo-link" href="https://www.linkedin.com/school/julien-day-school-kolkata/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img class="xp-logo xp-logo-plain" src="assets/logos/julien.png" alt="" width="40" height="40" loading="lazy" /></a>
             <h3 class="xp-name"><a href="https://www.linkedin.com/school/julien-day-school-kolkata/" target="_blank" rel="noopener" title="Julien Day School on LinkedIn">Julien Day School <span class="xp-ext" aria-hidden="true">↗</span></a></h3>
             <p class="xp-meta">Until 2013 · <span class="xp-loc"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Kolkata, India</span></p>
-            <ul class="xp-points">
-              <li><strong>Class 12 (ISC)</strong> · 76.6% · 2013</li>
-              <li><strong>Class 10 (ICSE)</strong> · 76.4% · 2011</li>
-            </ul>
+            <div class="edu-detail"><p class="edu-degree">School (ISC and ICSE)</p><div class="edu-stats"><div class="edu-stat"><span class="edu-num">76.6%</span><span class="edu-lbl">Class 12 · 2013</span></div><div class="edu-stat"><span class="edu-num">76.4%</span><span class="edu-lbl">Class 10 · 2011</span></div></div></div>
           </li>
         </ol>
 
@@ -266,7 +369,8 @@
   <footer class="footer">
     <div class="container footer-inner">
       <div class="footer-text">
-        <p>Open to roles and freelance projects.</p>
+        <p>Have a role or project in mind? Let's talk.</p>
+        <a class="footer-cta" href="mailto:ashwanigupta9830@gmail.com">Say hello <span aria-hidden="true">→</span></a>
         <p class="footer-copy">© <span id="year"></span> Ashwani Gupta</p>
       </div>
       <ul class="footer-links">
@@ -283,6 +387,6 @@
   </div>
 
   <a class="wa-fab" href="https://wa.me/919830830071?text=Hi%20Ashwani%2C%20I%20came%20across%20your%20portfolio%20and%20would%20like%20to%20connect." target="_blank" rel="noopener" aria-label="Chat on WhatsApp" data-tip="Chat on WhatsApp" data-tip-pos="left"><span class="fl-mask" style="--icon:url(../assets/icons/whatsapp.svg)" aria-hidden="true"></span></a>
-  <script src="js/main.js?v=83"></script>
+  <script src="js/main.js?v=84"></script>
 </body>
 </html>

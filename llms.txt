@@ -1,0 +1,55 @@
+# Ashwani Gupta
+
+> Senior Software Engineer with 8+ years building secure, reliable, scalable backend systems at gupshup.ai, MakeMyTrip, Paychex and Cerner (now Oracle). Based in Gurgaon, India; open to remote work.
+
+This file is a plain-text summary of the portfolio at https://ashwanigupta1993.github.io/portfolio/ for AI assistants and search tools.
+
+## Contact
+
+- LinkedIn: https://www.linkedin.com/in/ashwani-gupta-34a938116/
+- GitHub: https://github.com/ashwanigupta1993
+- LeetCode: https://leetcode.com/u/ashwanigupta30/
+- Email: ashwanigupta9830@gmail.com
+- Resume (PDF): https://ashwanigupta1993.github.io/portfolio/assets/Ashwani-Gupta-Resume.pdf
+
+## Skills
+
+- Full-stack software development: Java, Spring Boot, Node.js, React, Python, MySQL, Redis
+- AI integration: OpenAI models, LiteLLM, MCP, Trino
+- Distributed systems and architecture: Java 21, Kafka, RabbitMQ, Zookeeper, Thrift, gRPC
+- Cloud, containers and cost: AWS, EKS, Kubernetes, Helm, Docker, Apache Camel
+- Security and reliability: OpenTelemetry, Grafana, Graylog, chaos testing, load testing
+- Delivery and upkeep: Git, Gradle, Maven, TDD
+- Working with people: requirements, code reviews, mentoring, hackathons
+
+## Work experience
+
+- gupshup.ai, Gurgaon (Jul 2023 – present): Senior Software Engineer II (Jun 2025 – present), Senior Software Engineer I (Jul 2023 – Jun 2025).
+  - Convomate: re-architected the platform from single-tenant to multi-tenant with auto scaling, saving $24K/month on EC2; moved it to Kubernetes and Helm on EKS, cutting the AWS bill about 40%; built a self-configuring Apache Camel routing layer for 30% faster onboarding, with 99% test coverage and OpenTelemetry tracing.
+  - Ethereal: natural-language analytics on gupshup.ai's data lake using OpenAI models, with a Trino query layer and tenant-safe access for customers in 40+ countries.
+  - PhotonDB: took the in-house database from single-node to multi-node with sharding, replication and automatic failover, reaching 48K TPS on AWS EC2 (team of 4).
+  - Runner-up, company hackathon (Jan 2025).
+- MakeMyTrip, Gurgaon (Mar 2022 – Jul 2023): Senior Software Engineer I, CRM.
+  - Designed and built an automated customer-query-to-agent allocation framework used by 20K+ agents serving 1M+ customers.
+  - Built an event execution framework on Kafka handling 1,000+ events/sec.
+  - Integrated IVR call merge (customer–agent–partner) using Avaya's enterprise frameworks.
+  - Awards: Go Tripper of the Month (May 2022), Super Starter of the Quarter (Q1 2022), Smart Developer Award (Q3 2022).
+- Paychex, Bangalore (Sep 2021 – Mar 2022): Software Engineer II, Flex.
+  - Built microservices that fetch tax rates from US federal agencies for the Flex payroll product.
+- Cerner Corporation (now Oracle), Bangalore (Jun 2018 – Sep 2021): Software Engineer II, Software Engineer I and Intern, Device Integration.
+  - Subject-matter expert in medical device driver development.
+  - Built 50+ lab medical device integrations with the EMR for hospitals in Kansas City, the UAE and Sydney.
+  - Integrated 2 bedside device gateways connecting 100+ bedside devices.
+
+## Education
+
+- Vellore Institute of Technology (2016 – 2018): Master of Computer Applications (MCA), CGPA 8.61.
+- The Heritage Academy, West Bengal University of Technology (2013 – 2016): Bachelor of Computer Applications (BCA), CGPA 8.24.
+- Julien Day School, Kolkata: Class 12 (ISC) 76.6% (2013), Class 10 (ICSE) 76.4% (2011).
+
+## Case studies
+
+- [Convomate at gupshup.ai](https://ashwanigupta1993.github.io/portfolio/experience/gupshup.html): multi-tenancy, dynamic routing, test automation, OpenTelemetry and Kubernetes.
+- [Ethereal at gupshup.ai](https://ashwanigupta1993.github.io/portfolio/experience/ethereal.html): AI-powered data analytics on the company data lake.
+- [PhotonDB at gupshup.ai](https://ashwanigupta1993.github.io/portfolio/experience/photondb.html): in-house distributed database with sharding, replication and failover.
+- [CRM platform at MakeMyTrip](https://ashwanigupta1993.github.io/portfolio/experience/makemytrip.html): automated agent allocation, event execution and IVR call merge.

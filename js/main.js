@@ -141,7 +141,7 @@ if (themeBtn) themeBtn.addEventListener("click", function () {
   function run() {
     clearInterval(timer); timer = null;
     if (reduce || !inView || document.hidden) return;
-    timer = setInterval(function () { select((current + 1) % tabs.length); }, 5000);
+    timer = setInterval(function () { select((current + 1) % tabs.length); }, 3000);
   }
 
   tabs.forEach(function (t, i) {
@@ -215,20 +215,155 @@ if (yearEl) yearEl.textContent = new Date().getFullYear();
   });
 })();
 
-// Keep the floating WhatsApp button above the footer
+// Fade sections in as they scroll into view (skipped for reduced motion)
 (function () {
-  var fab = document.querySelector(".wa-fab");
-  var foot = document.querySelector("footer");
-  if (!fab || !foot) return;
-  var base = 0, ticking = false;
-  function measure() { fab.style.bottom = ""; base = parseFloat(getComputedStyle(fab).bottom) || 0; }
-  function update() {
-    ticking = false;
-    var overlap = window.innerHeight - foot.getBoundingClientRect().top;
-    fab.style.bottom = overlap > 0 ? (base + overlap) + "px" : "";
+  if (!("IntersectionObserver" in window)) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var els = document.querySelectorAll(
+    "main > .section .kicker, main > .section h2, #experience .xp-co, #education .edu, " +
+    "main.case > .section > .container > *, .footer-inner"
+  );
+  if (!els.length) return;
+  var vh = window.innerHeight;
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+    });
+  }, { rootMargin: "0px 0px -8% 0px" });
+  els.forEach(function (el) {
+    // Anything already on screen at load stays visible, so nothing flashes
+    if (el.getBoundingClientRect().top < vh) return;
+    el.classList.add("reveal");
+    io.observe(el);
+  });
+  document.documentElement.classList.add("js-reveal");
+})();
+
+// Sidebar: a small marker slides to the link for the section in view
+(function () {
+  var list = document.getElementById("nav-links");
+  if (!list) return;
+  var ind = document.createElement("span");
+  ind.className = "nav-ind";
+  ind.setAttribute("aria-hidden", "true");
+  list.appendChild(ind);
+  function place() {
+    var a = list.querySelector("a.active");
+    if (!a) { ind.style.opacity = "0"; return; }
+    var h = a.offsetHeight * 0.55;
+    ind.style.height = h + "px";
+    ind.style.transform = "translateY(" + (a.offsetTop + (a.offsetHeight - h) / 2) + "px)";
+    ind.style.opacity = "1";
   }
-  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
-  window.addEventListener("scroll", onScroll, { passive: true });
-  window.addEventListener("resize", function () { measure(); update(); });
-  measure(); update();
+  new MutationObserver(place).observe(list, { subtree: true, attributes: true, attributeFilter: ["class"] });
+  window.addEventListener("resize", place);
+  place();
+})();
+
+// Email links: a small popup to copy the address or open the mail app
+(function () {
+  var links = document.querySelectorAll('a[href^="mailto:"]');
+  if (!links.length) return;
+  var pop = null, anchor = null;
+
+  function build() {
+    pop = document.createElement("div");
+    pop.className = "mail-pop";
+    pop.setAttribute("role", "dialog");
+    pop.setAttribute("aria-label", "Email options");
+    pop.innerHTML =
+      '<p class="mail-pop-addr"></p>' +
+      '<div class="mail-pop-actions">' +
+        '<button type="button" class="mail-pop-btn" data-act="copy">' +
+          '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>' +
+          '<span>Copy email</span></button>' +
+        '<a class="mail-pop-btn primary" data-act="open">' +
+          '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><polyline points="3 7 12 13 21 7"/></svg>' +
+          '<span>Open mail app</span></a>' +
+      '</div>' +
+      '<div class="mail-pop-more">' +
+        '<p class="mail-pop-or">Or reach me on</p>' +
+        '<div class="mail-pop-actions">' +
+          '<a class="mail-pop-btn" target="_blank" rel="noopener" href="https://wa.me/919830830071?text=Hi%20Ashwani%2C%20I%20came%20across%20your%20portfolio%20and%20would%20like%20to%20connect.">' +
+            '<span class="fl-mask" style="--icon:url(../assets/icons/whatsapp.svg)" aria-hidden="true"></span><span>WhatsApp</span></a>' +
+          '<a class="mail-pop-btn" target="_blank" rel="noopener" href="https://www.linkedin.com/in/ashwani-gupta-34a938116/">' +
+            '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg><span>LinkedIn</span></a>' +
+        '</div>' +
+      '</div>';
+    document.body.appendChild(pop);
+    pop.querySelector('[data-act="copy"]').addEventListener("click", copy);
+    pop.querySelectorAll('a.mail-pop-btn').forEach(function (l) { l.addEventListener("click", function () { setTimeout(close, 0); }); });
+  }
+
+  function addr() { return anchor.getAttribute("href").replace(/^mailto:/, "").split("?")[0]; }
+
+  function copy() {
+    var text = addr(), btn = pop.querySelector('[data-act="copy"]');
+    function done() {
+      btn.classList.add("ok");
+      btn.querySelector("span").textContent = "Copied";
+      setTimeout(function () { if (pop) { btn.classList.remove("ok"); btn.querySelector("span").textContent = "Copy email"; } }, 1600);
+    }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else fallback();
+    function fallback() {
+      var t = document.createElement("textarea");
+      t.value = text; t.setAttribute("readonly", ""); t.style.position = "fixed"; t.style.opacity = "0";
+      document.body.appendChild(t); t.select();
+      try { document.execCommand("copy"); done(); } catch (e) {}
+      t.remove();
+    }
+  }
+
+  function place() {
+    var r = anchor.getBoundingClientRect(), pw = pop.offsetWidth, ph = pop.offsetHeight, gap = 10;
+    var left = r.left + r.width / 2 - pw / 2;
+    left = Math.max(12, Math.min(left, window.innerWidth - pw - 12));
+    var below = r.bottom + gap + ph < window.innerHeight;
+    var top = below ? r.bottom + gap : r.top - gap - ph;
+    pop.style.left = left + "px";
+    pop.style.top = top + "px";
+    pop.classList.toggle("up", !below);
+    pop.style.setProperty("--arrow-x", (r.left + r.width / 2 - left) + "px");
+  }
+
+  function open(a) {
+    if (!pop) build();
+    if (anchor) anchor.classList.remove("mail-anchor");
+    anchor = a;
+    a.classList.add("mail-anchor");
+    a.setAttribute("aria-expanded", "true");
+    pop.querySelector(".mail-pop-addr").textContent = addr();
+    pop.querySelector('[data-act="open"]').setAttribute("href", a.getAttribute("href"));
+    // "Say hello" also offers WhatsApp and LinkedIn
+    pop.classList.toggle("has-more", a.matches(".footer-cta, .hero-cta"));
+    pop.classList.add("show");
+    place();
+    pop.querySelector('[data-act="copy"]').focus({ preventScroll: true });
+  }
+
+  function close(returnFocus) {
+    if (!pop || !anchor) return;
+    pop.classList.remove("show");
+    anchor.classList.remove("mail-anchor");
+    anchor.setAttribute("aria-expanded", "false");
+    if (returnFocus === true) anchor.focus({ preventScroll: true });
+    anchor = null;
+  }
+
+  links.forEach(function (a) {
+    a.setAttribute("aria-haspopup", "dialog");
+    a.setAttribute("aria-expanded", "false");
+    a.addEventListener("click", function (e) {
+      e.preventDefault();
+      if (anchor === a) close(); else open(a);
+    });
+  });
+  document.addEventListener("click", function (e) {
+    if (anchor && !pop.contains(e.target) && !anchor.contains(e.target)) close();
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && anchor) close(true); });
+  window.addEventListener("scroll", function () { if (anchor) place(); }, { passive: true });
+  window.addEventListener("resize", function () { if (anchor) place(); });
 })();

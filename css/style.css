@@ -969,3 +969,260 @@ main > .section.sk-band { padding-top: 0.5rem; }
                         linear-gradient(to bottom, transparent 0%, #000 14%, #000 58%, transparent 84%);
   }
 }
+
+/* ---------- Seamless sections: soft fades, labels, cards ---------- */
+/* Grey bands fade in and out instead of starting at a hard edge */
+main > .section.sk-band {
+  background: linear-gradient(to bottom, var(--bg-alt) 0, var(--bg-alt) calc(100% - 160px), var(--bg) 100%);
+  padding-bottom: 4.5rem;
+}
+.section.alt {
+  background: linear-gradient(to bottom, var(--bg) 0, var(--bg-alt) 110px, var(--bg-alt) calc(100% - 110px), var(--bg) 100%);
+}
+.footer {
+  border-top: 0;
+  background: linear-gradient(to bottom, var(--bg) 0, var(--bg-alt) 100%);
+  padding: 3rem 0 2rem;
+}
+
+/* Small label above each section heading */
+.kicker {
+  display: flex; align-items: center; gap: 0.6rem;
+  margin: 0 0 0.35rem; font-size: 0.85rem; color: var(--muted); letter-spacing: 0.02em;
+}
+.kicker::before { content: ""; width: 28px; height: 1px; background: currentColor; opacity: 0.6; }
+#experience h2, #education h2 { margin-bottom: 1.75rem; }
+
+/* ---------- Work Experience: timeline with dot, role tree, chips, highlights box ---------- */
+#experience .xp::before {
+  left: 6px; top: 16px; bottom: 0; width: 1px;
+  background: linear-gradient(to bottom, var(--border) 0, var(--border) calc(100% - 80px), transparent 100%);
+}
+#experience .xp-co { padding-left: 40px; margin-bottom: 2.5rem; }
+#experience .xp-co:last-child { margin-bottom: 0; }
+#experience .xp-co::before {
+  content: ""; position: absolute; left: 0; top: 14px; width: 13px; height: 13px; border-radius: 50%;
+  background: var(--bg); border: 2px solid var(--border); box-sizing: border-box;
+}
+#experience .xp-co.is-current::before { border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+.xp-head { display: flex; align-items: center; gap: 0.9rem; padding-right: 2.5rem; }
+#experience .xp-head .xp-logo {
+  position: static; flex: 0 0 46px; width: 46px; height: 46px; border-radius: 12px; padding: 6px; box-shadow: none;
+}
+#experience .xp-name { font-size: 1.2rem; display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem; padding-right: 0; }
+#experience .xp-meta { margin: 0.15rem 0 0; padding-right: 0; }
+.xp-badge {
+  font-size: 0.7rem; font-weight: 500; line-height: 1; padding: 0.3rem 0.55rem; border-radius: 999px;
+  color: var(--accent); background: var(--accent-soft); border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+}
+#experience .xp-collapsible .xp-toggle, .xp-collapsible .xp-toggle { top: 8px; }
+
+/* Roles drawn as a small tree */
+.xp-tree { list-style: none; margin: 0.9rem 0 0; padding: 0; }
+.xp-tree li {
+  position: relative; padding: 0.18rem 0 0.18rem 1.4rem; font-size: 0.92rem;
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.5rem;
+}
+.xp-tree li::before { content: ""; position: absolute; left: 0.35rem; top: 0; bottom: 0; width: 1px; background: var(--border); }
+.xp-tree li:last-child::before { bottom: 50%; }
+.xp-tree li::after { content: ""; position: absolute; left: 0.35rem; top: 50%; width: 0.65rem; height: 1px; background: var(--border); }
+.xp-tree li:first-child::before { top: 0; }
+.xp-role { color: var(--text); font-weight: 500; }
+.xp-when { color: var(--muted); font-size: 0.82rem; }
+.xp-when::before { content: "· "; }
+
+/* Tech as small outlined chips */
+.xp-chips { list-style: none; margin: 0.85rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.xp-chips li {
+  font-size: 0.78rem; line-height: 1; padding: 0.42rem 0.75rem; border-radius: 999px;
+  border: 1px solid var(--border); color: var(--muted);
+}
+
+/* Highlights box */
+.xp-collapsible .xp-body-inner > .xp-impact:first-child { margin-top: 1rem; }
+.xp-impact {
+  border: 1px solid var(--border); border-radius: 12px; background: var(--surface);
+  box-shadow: var(--shadow); overflow: hidden;
+}
+.xp-impact-label {
+  margin: 0; padding: 0.6rem 1rem; font-size: 0.75rem; color: var(--muted);
+  letter-spacing: 0.04em; border-bottom: 1px solid var(--border);
+}
+.xp-impact .xp-points { list-style: none; padding: 0.75rem; gap: 0.5rem; max-width: none; }
+.xp-impact .xp-points li {
+  position: relative; padding: 0.6rem 0.85rem 0.6rem 2rem; border-radius: 8px; background: var(--bg-alt);
+}
+.xp-impact .xp-points li::before {
+  content: "+"; position: absolute; left: 0.85rem; top: 0.6rem; font-weight: 700; color: var(--accent);
+}
+.xp-impact .xp-awards { margin: 0; padding: 0 0.75rem 0.75rem; }
+
+@media (max-width: 640px) {
+  #experience .xp-co { padding-left: 28px; }
+  #experience .xp::before { left: 5px; }
+  #experience .xp-co::before { width: 11px; height: 11px; top: 12px; }
+  #experience .xp-head .xp-logo { flex-basis: 38px; width: 38px; height: 38px; border-radius: 10px; padding: 5px; }
+  .xp-impact .xp-points { padding: 0.5rem; }
+  .xp-impact .xp-points li { padding: 0.55rem 0.7rem 0.55rem 1.7rem; }
+  .xp-impact .xp-points li::before { left: 0.7rem; top: 0.55rem; }
+}
+
+/* ---------- Education: one card, schools side by side ---------- */
+#education .edu {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--shadow);
+}
+#education .edu::before { display: none; }
+#education .edu .xp-co { padding: 1.4rem 1.5rem; margin: 0; }
+#education .edu .xp-co + .xp-co { border-left: 1px solid var(--border); }
+#education .edu .xp-logo-link { position: static; display: inline-block; margin-bottom: 0.8rem; }
+#education .edu .xp-logo { box-shadow: none; }
+#education .edu .xp-name { font-size: 1.02rem; }
+#education .edu .xp-meta { line-height: 1.6; }
+#education .edu .xp-points { list-style: none; padding: 0; }
+@media (max-width: 900px) {
+  #education .edu { grid-template-columns: 1fr; }
+  #education .edu .xp-co + .xp-co { border-left: 0; border-top: 1px solid var(--border); }
+}
+
+/* ---------- Footer: closing line with a hello button ---------- */
+.footer-text p:first-child { font-size: 1.02rem; }
+.footer-cta {
+  display: inline-flex; align-items: center; gap: 0.4rem; margin: 0.75rem 0 0.9rem;
+  padding: 0.5rem 1rem; border-radius: 999px; font-size: 0.9rem; font-weight: 500;
+  color: var(--bg); background: var(--accent); transition: transform .15s, box-shadow .15s;
+}
+.footer-cta:hover, .footer-cta:focus-visible { text-decoration: none; transform: translateY(-1px); box-shadow: var(--shadow); }
+
+/* ---------- Sidebar: sliding marker for the section in view ---------- */
+.nav-links { position: relative; }
+.nav-ind {
+  position: absolute; left: -0.5rem; top: 0; width: 3px; height: 0; border-radius: 3px;
+  background: var(--accent); opacity: 0; transition: transform .3s ease, height .3s ease, opacity .2s;
+  pointer-events: none;
+}
+@media (max-width: 900px) { .nav-ind { display: none; } }
+
+/* ---------- Fade in on scroll ---------- */
+.js-reveal .reveal { opacity: 0; transform: translateY(14px); transition: opacity .5s ease, transform .5s ease; }
+.js-reveal .reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .js-reveal .reveal { opacity: 1; transform: none; transition: none; } }
+@media print { .js-reveal .reveal { opacity: 1; transform: none; } }
+#experience .xp-co::before { top: 17px; }
+.xp-tree li::before, .xp-tree li::after { background: color-mix(in srgb, var(--muted) 45%, transparent); }
+@media (max-width: 640px) { #experience .xp-co::before { top: 14px; } }
+.xp-tree li::after { top: calc(0.18rem + 0.72em); }
+.xp-tree li:last-child::before { bottom: auto; height: calc(0.18rem + 0.72em); }
+@media (max-width: 640px) {
+  .xp-tree li { display: block; }
+  .xp-when { display: block; }
+  .xp-when::before { content: none; }
+}
+
+/* Intro photo: keep the panel square so the whole photo shows (no crop-zoom on wide screens) */
+@media (min-width: 761px) {
+  .hero-photo { width: auto; aspect-ratio: 1 / 1; max-width: 44%; }
+  .hero-photo img { transform: none; object-position: 50% 30%; }
+}
+
+/* Section headings: quiet label style (muted, lighter, with a short line), replacing the separate label */
+#experience h2, #education h2 {
+  display: flex; align-items: center; gap: 0.7rem;
+  font-size: 1.2rem; font-weight: 400; color: var(--muted); letter-spacing: 0.02em;
+  margin-bottom: 1.5rem;
+}
+#experience h2::before, #education h2::before { content: ""; width: 32px; height: 1px; background: currentColor; opacity: 0.6; }
+/* Case pages: section headings in the same quiet label style */
+.case .section:not(.case-cta) h2, .case #impact h2, .case #references h2 {
+  display: flex; align-items: center; gap: 0.7rem;
+  font-size: 1.2rem; font-weight: 400; color: var(--muted); letter-spacing: 0.02em; margin: 0 0 0.9rem;
+}
+.case .section:not(.case-cta) h2::before, .case #impact h2::before, .case #references h2::before {
+  content: ""; width: 32px; height: 1px; background: currentColor; opacity: 0.6; flex: 0 0 32px;
+}
+main.case ~ .footer .footer-cta { display: none; }
+/* No line before section headings */
+#experience h2::before, #education h2::before,
+.case .section:not(.case-cta) h2::before, .case #impact h2::before, .case #references h2::before { content: none; }
+
+/* Education: score shown as a chip, like the tech chips in Work Experience */
+.edu-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.4rem; }
+.edu-score {
+  font-size: 0.78rem; line-height: 1; padding: 0.42rem 0.75rem; border-radius: 999px;
+  border: 1px solid var(--border); color: var(--text); font-weight: 500;
+}
+.edu-year { font-size: 0.8rem; color: var(--muted); }
+#education .edu .xp-points { gap: 0.8rem; }
+
+/* Email popup: copy the address or open the mail app */
+.mail-pop {
+  position: fixed; z-index: 100; min-width: 240px; padding: 0.75rem;
+  background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 12px;
+  box-shadow: 0 14px 36px rgba(0,0,0,.28);
+  opacity: 0; visibility: hidden; transform: translateY(-4px);
+  transition: opacity .14s ease, transform .14s ease, visibility 0s linear .14s;
+}
+.mail-pop.up { transform: translateY(4px); }
+.mail-pop.show { opacity: 1; visibility: visible; transform: none; transition: opacity .14s ease, transform .14s ease; }
+.mail-pop::before {
+  content: ""; position: absolute; top: -6px; left: calc(var(--arrow-x, 50%) - 6px);
+  width: 10px; height: 10px; background: var(--surface);
+  border-left: 1px solid var(--border); border-top: 1px solid var(--border); transform: rotate(45deg);
+}
+.mail-pop.up::before { top: auto; bottom: -6px; transform: rotate(225deg); }
+.mail-pop-addr { margin: 0 0 0.6rem; padding: 0 0.15rem; font-size: 0.85rem; color: var(--muted); user-select: all; }
+.mail-pop-actions { display: flex; gap: 0.5rem; }
+.mail-pop-btn {
+  flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; white-space: nowrap;
+  padding: 0.5rem 0.75rem; border-radius: 8px; font: inherit; font-size: 0.85rem; font-weight: 500; cursor: pointer;
+  border: 1px solid var(--border); background: transparent; color: var(--text); text-decoration: none;
+  transition: background .15s, border-color .15s, color .15s;
+}
+.mail-pop-btn svg { width: 15px; height: 15px; flex: 0 0 15px; }
+.mail-pop-btn:hover, .mail-pop-btn:focus-visible { border-color: var(--accent); background: var(--accent-soft); text-decoration: none; }
+.mail-pop-btn.primary { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.mail-pop-btn.primary:hover, .mail-pop-btn.primary:focus-visible { background: var(--accent); color: var(--bg); opacity: .9; }
+.mail-pop-btn.ok { color: var(--accent); border-color: var(--accent); }
+/* Hide the hover label while the popup is open on that icon */
+[data-tip].mail-anchor::after, [data-tip].mail-anchor::before { opacity: 0 !important; visibility: hidden; }
+@media (prefers-reduced-motion: reduce) { .mail-pop, .mail-pop.show { transition: none; } }
+@media print { .mail-pop { display: none; } }
+.mail-pop-more { display: none; margin-top: 0.75rem; padding-top: 0.7rem; border-top: 1px solid var(--border); }
+.mail-pop.has-more .mail-pop-more { display: block; }
+.mail-pop-or { margin: 0 0 0.5rem; padding: 0 0.15rem; font-size: 0.78rem; color: var(--muted); }
+.mail-pop-btn .fl-mask { width: 15px; height: 15px; flex: 0 0 15px; }
+
+/* Education: score as a stat, lined up along the bottom of each column */
+#education .edu .xp-co { display: flex; flex-direction: column; }
+.edu-detail { margin-top: auto; padding-top: 0.9rem; }
+.edu-degree { margin: 0; font-size: 0.92rem; font-weight: 500; color: var(--text); }
+.edu-sub { margin: 0.15rem 0 0; font-size: 0.8rem; color: var(--muted); }
+.edu-stats { display: flex; flex-wrap: wrap; gap: 0.6rem 1.75rem; margin-top: 0.8rem; padding-top: 0.8rem; border-top: 1px dashed var(--border); }
+.edu-stat { display: flex; flex-direction: column; gap: 0.1rem; }
+.edu-num { font-size: 1.35rem; font-weight: 700; line-height: 1.1; color: var(--text); letter-spacing: -0.01em; }
+.edu-lbl { font-size: 0.75rem; color: var(--muted); }
+.edu-stats { column-gap: 1.25rem; }
+
+/* Intro: "Say hello" button (opens the contact popup) next to the resume icon */
+.hero-links { align-items: center; }
+.hero-links a.hero-cta {
+  display: inline-flex; align-items: center; gap: 0.45rem; height: 42px; padding: 0 1.2rem;
+  border-radius: 999px; font-size: 0.95rem; font-weight: 500;
+  color: var(--bg); background: var(--accent); border: 1px solid var(--accent);
+  transition: transform .15s, box-shadow .15s, opacity .15s;
+}
+.hero-links a.hero-cta { width: auto; }
+.hero-links a.hero-cta:hover, .hero-links a.hero-cta:focus-visible {
+  color: var(--bg); background: var(--accent); border-color: var(--accent);
+  transform: translateY(-2px); box-shadow: var(--shadow); text-decoration: none;
+}
+
+/* Skills: switch 40% faster */
+.sk-ind { transition: transform .21s cubic-bezier(.2,.7,.2,1), width .21s cubic-bezier(.2,.7,.2,1); }
+.sk-panel { transition: opacity .18s ease, transform .18s ease, visibility 0s linear .18s; }
+.sk-panel.active { transition: opacity .21s ease, transform .21s ease, visibility 0s; }
+@media (prefers-reduced-motion: reduce) { .sk-panel, .sk-panel.active, .sk-ind { transition: none; } }
+
+/* Logos that already have their own shape (no white tile) */
+.xp-logo.xp-logo-plain { background: transparent; padding: 0; border-radius: 0; box-shadow: none; object-fit: contain; }
+#education .edu .xp-logo.xp-logo-plain { width: 46px; height: 46px; margin: -3px 0 -3px -3px; }
