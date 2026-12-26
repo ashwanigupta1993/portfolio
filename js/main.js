@@ -367,3 +367,48 @@ if (yearEl) yearEl.textContent = new Date().getFullYear();
   window.addEventListener("scroll", function () { if (anchor) place(); }, { passive: true });
   window.addEventListener("resize", function () { if (anchor) place(); });
 })();
+
+/* Gentle 3D tilt: follows phone motion (gyroscope) or the mouse on desktop */
+(function () {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var root = document.documentElement;
+  var tx = 0, ty = 0, cx = 0, cy = 0, running = false, base = null;
+  function clamp(v) { return Math.max(-1, Math.min(1, v)); }
+  function tick() {
+    cx += (tx - cx) * 0.08; cy += (ty - cy) * 0.08;
+    var m = Math.min(1, Math.sqrt(cx * cx + cy * cy));
+    root.style.setProperty("--gx", cx.toFixed(3));
+    root.style.setProperty("--gy", cy.toFixed(3));
+    root.style.setProperty("--gax", (-cy + 0.0001).toFixed(4));
+    root.style.setProperty("--gay", (cx + 0.0001).toFixed(4));
+    root.style.setProperty("--gm", m.toFixed(3));
+    if (Math.abs(tx - cx) > 0.001 || Math.abs(ty - cy) > 0.001) requestAnimationFrame(tick);
+    else running = false;
+  }
+  function set(x, y) { tx = clamp(x); ty = clamp(y); if (!running) { running = true; requestAnimationFrame(tick); } }
+
+  function onOrient(e) {
+    if (e.beta == null || e.gamma == null) return;
+    if (base === null) base = e.beta;
+    base += (e.beta - base) * 0.01;            // slowly re-centre to how the phone is held
+    set(e.gamma / 25, (e.beta - base) / 25);
+  }
+  var DOE = window.DeviceOrientationEvent;
+  if (DOE && typeof DOE.requestPermission === "function") {
+    // iPhone: motion access must be asked for after a tap
+    var ask = function () {
+      document.removeEventListener("click", ask);
+      DOE.requestPermission().then(function (r) { if (r === "granted") window.addEventListener("deviceorientation", onOrient); }).catch(function () {});
+    };
+    document.addEventListener("click", ask);
+  } else if (DOE) {
+    window.addEventListener("deviceorientation", onOrient);
+  }
+
+  if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    window.addEventListener("pointermove", function (e) {
+      set((e.clientX / window.innerWidth - 0.5) * 1.2, (e.clientY / window.innerHeight - 0.5) * 1.2);
+    }, { passive: true });
+    document.addEventListener("pointerleave", function () { set(0, 0); });
+  }
+})();
