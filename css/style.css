@@ -1356,3 +1356,7 @@ main.case ~ .footer .footer-cta { display: none; }
 .sk-merged { grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.25fr); align-content: start; }
 .sk-merged .sk-text .sk-chips { margin-top: 1.1rem; }
 @media (max-width: 760px) { .sk-merged { grid-template-columns: 1fr; } }
+
+/* Section headings: small muted icon before the text */
+.h-with-ico { display: flex; align-items: center; gap: 0.55rem; }
+.h-ico { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; color: var(--muted); }
