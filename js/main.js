@@ -412,3 +412,12 @@ if (yearEl) yearEl.textContent = new Date().getFullYear();
     document.addEventListener("pointerleave", function () { set(0, 0); });
   }
 })();
+
+// Intro background: subtle 3D network. Wide screens with WebGL only; the page is complete without it
+(function () {
+  var hero = document.querySelector(".hero");
+  if (!hero || location.protocol === "file:" || !window.matchMedia("(min-width: 761px)").matches) return;
+  if (navigator.connection && navigator.connection.saveData) return;
+  var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  import("./scene3d.js?v=2").then(function (m) { m.start(hero, still); }).catch(function () {});
+})();
