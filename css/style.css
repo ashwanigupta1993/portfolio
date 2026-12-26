@@ -1296,3 +1296,56 @@ main.case ~ .footer .footer-cta { display: none; }
 
 /* Skills heading, same quiet style as the other section headings */
 #skills h2 { font-size: 1.2rem; font-weight: 400; color: var(--muted); letter-spacing: 0.02em; margin: 0 0 1rem; }
+
+/* Education: two schools side by side */
+#education .edu { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 900px) { #education .edu { grid-template-columns: 1fr; } }
+
+/* Intro: core technologies line */
+.hero-stack { list-style: none; margin: -0.9rem 0 1.5rem; padding: 0; display: flex; flex-wrap: wrap; gap: 0.2rem 0; font-size: 0.85rem; color: var(--muted); max-width: 60ch; }
+.hero-stack li + li::before { content: "·"; margin: 0 0.5rem; opacity: 0.7; }
+@media (max-width: 760px) { .hero-stack { justify-content: center; margin-inline: auto; } }
+
+/* ---------- Engineering case studies: cards linking to the detail pages ---------- */
+#cases h2 { font-size: 1.2rem; font-weight: 400; color: var(--muted); letter-spacing: 0.02em; margin: 0 0 1.25rem; }
+.cs-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.cs-grid > li { display: flex; }
+.cs-card {
+  flex: 1; display: flex; flex-direction: column; padding: 1.3rem 1.4rem; border-radius: 12px;
+  background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow); color: var(--text);
+  transition: transform .15s, border-color .15s;
+}
+.cs-card:hover, .cs-card:focus-visible { text-decoration: none; transform: translateY(-2px); border-color: var(--accent); }
+.cs-card p { margin: 0; }
+.cs-org { font-size: 0.75rem; color: var(--muted); }
+.cs-name { margin: 0.3rem 0 0.4rem; font-size: 1.15rem; }
+.cs-arrow { font-size: 0.8em; color: var(--accent); transition: transform .15s; display: inline-block; }
+.cs-card:hover .cs-arrow { transform: translate(2px, -2px); }
+.cs-line { font-size: 0.88rem; line-height: 1.5; color: var(--muted); }
+.cs-tags { list-style: none; margin: 0.9rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.cs-tags li { font-size: 0.72rem; line-height: 1; padding: 0.38rem 0.6rem; border-radius: 999px; border: 1px solid var(--border); color: var(--muted); }
+.cs-res { margin-top: auto !important; padding-top: 1rem; font-size: 0.85rem; font-weight: 600; color: var(--text); }
+@media (max-width: 900px) { .cs-grid { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .cs-card, .cs-arrow { transition: none; } }
+
+/* Floating WhatsApp button: green chat launcher */
+.wa-fab {
+  width: 56px; height: 56px; opacity: 1; border: 0; color: #fff; background: #25d366;
+  box-shadow: 0 8px 22px rgba(37, 211, 102, .35), 0 2px 6px rgba(0, 0, 0, .25);
+}
+.wa-fab .fl-mask { width: 28px; height: 28px; }
+.wa-fab:hover, .wa-fab:focus-visible {
+  color: #fff; background: #1ebe5b; transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 12px 28px rgba(37, 211, 102, .45), 0 2px 6px rgba(0, 0, 0, .25);
+}
+@media (max-width: 640px) { .wa-fab { width: 52px; height: 52px; } .wa-fab .fl-mask { width: 26px; height: 26px; } }
+
+/* Engineering at scale: company logo as the bullet */
+.sc-points li { padding-left: 1.85rem; }
+.sc-points li::before { content: none; }
+.sc-logo {
+  position: absolute; left: 0; top: 0.12em; width: 20px; height: 20px; padding: 2px;
+  border-radius: 5px; background: #fff; object-fit: contain;
+}
+.sc-logo-gen { display: grid; place-items: center; background: var(--accent-soft); color: var(--muted); padding: 3px; }
+.sc-logo-gen svg { width: 100%; height: 100%; }

@@ -220,7 +220,7 @@ if (yearEl) yearEl.textContent = new Date().getFullYear();
   if (!("IntersectionObserver" in window)) return;
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   var els = document.querySelectorAll(
-    "main > .section h2, #scale .sk-panels, #experience .xp-co, #education .edu, " +
+    "main > .section h2, #scale .sk-panels, #cases .cs-grid, #experience .xp-co, #education .edu, " +
     "main.case > .section > .container > *, .footer-inner"
   );
   if (!els.length) return;

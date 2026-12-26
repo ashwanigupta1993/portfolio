@@ -104,7 +104,7 @@
     ]
   }
   </script>
-  <link rel="stylesheet" href="css/style.css?v=85" />
+  <link rel="stylesheet" href="css/style.css?v=86" />
   <script>
     // Dark by default; apply saved theme and sidebar state before paint to avoid a flash
     (function () {
@@ -147,6 +147,7 @@
           <p class="hero-focus">Distributed Systems · Backend Architecture · Applied AI</p>
           <p class="hero-loc"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>Gurgaon, India · Remote</span></p>
           <p class="side-note">8+ years building and scaling high-throughput backend systems, distributed databases and cloud-native platforms, from multi-tenant SaaS to production AI.</p>
+          <ul class="hero-stack" aria-label="Core technologies"><li>Java</li><li>Kafka</li><li>Distributed Databases</li><li>AWS</li><li>Kubernetes</li><li>LLMs</li><li>MCP</li></ul>
           <ul class="hero-links" aria-label="Links">
             <li><a class="hero-cta" href="mailto:ashwanigupta9830@gmail.com">Say hello <span aria-hidden="true">→</span></a></li>
             <li><a href="assets/Ashwani-Gupta-Resume.pdf" download aria-label="Download resume" data-tip="Download resume"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><polyline points="7 10 12 15 17 10"/><path d="M5 21h14"/></svg></a></li>
@@ -245,9 +246,9 @@
               <p>Systems that stay correct and available as traffic and data grow.</p>
             </div>
             <ul class="sc-points">
-                <li><b>gupshup.ai:</b> moved PhotonDB, an in-house database product, from a single node to a distributed system with horizontal sharding, replication and automatic failover (team of 4).</li>
-                <li><b>MakeMyTrip:</b> built an event execution framework on Kafka handling <strong>1,000+ events/sec</strong>.</li>
-                <li><b>MakeMyTrip:</b> designed an automated query-to-agent allocation framework used by <strong>20K+ agents</strong> serving <strong>1M+ customers</strong>.</li>
+                <li><img class="sc-logo" src="assets/logos/gupshup.png" alt="" width="20" height="20" loading="lazy" /><b>gupshup.ai:</b> moved an in-house database product from a single node to a distributed system with horizontal sharding, replication and automatic failover (team of 4).</li>
+                <li><img class="sc-logo" src="assets/logos/makemytrip.png" alt="" width="20" height="20" loading="lazy" /><b>MakeMyTrip:</b> built an event execution framework on Kafka handling <strong>1,000+ events/sec</strong>.</li>
+                <li><img class="sc-logo" src="assets/logos/makemytrip.png" alt="" width="20" height="20" loading="lazy" /><b>MakeMyTrip:</b> designed an automated query-to-agent allocation framework used by <strong>20K+ agents</strong> serving <strong>1M+ customers</strong>.</li>
             </ul>
           </div>
           <div class="sk-panel sc-panel" role="tabpanel" id="sc-panel-perf" aria-labelledby="sc-tab-perf" aria-hidden="true" inert>
@@ -256,10 +257,10 @@
               <p>Measured under real load and deliberately broken before launch.</p>
             </div>
             <ul class="sc-points">
-                <li><b>gupshup.ai:</b> benchmarked PhotonDB, an in-house database product, at <strong>48,000 transactions per second</strong> on AWS EC2.</li>
-                <li>Load and chaos testing before launch, so failures show up in testing instead of production.</li>
-                <li><b>gupshup.ai:</b> OpenTelemetry tracing across Convomate, a SaaS product, with metrics replacing heavy debug logs.</li>
-                <li><b>gupshup.ai:</b> automated testing at <strong>99% coverage</strong> as a quality gate for Convomate.</li>
+                <li><img class="sc-logo" src="assets/logos/gupshup.png" alt="" width="20" height="20" loading="lazy" /><b>gupshup.ai:</b> benchmarked an in-house distributed database product at <strong>48,000 transactions per second</strong> on AWS EC2.</li>
+                <li><span class="sc-logo sc-logo-gen" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></span>Load and chaos testing before launch, so failures show up in testing instead of production.</li>
+                <li><img class="sc-logo" src="assets/logos/gupshup.png" alt="" width="20" height="20" loading="lazy" /><b>gupshup.ai:</b> OpenTelemetry tracing across a SaaS product, with metrics replacing heavy debug logs.</li>
+                <li><img class="sc-logo" src="assets/logos/gupshup.png" alt="" width="20" height="20" loading="lazy" /><b>gupshup.ai:</b> automated testing at <strong>99% coverage</strong> as a quality gate for a SaaS product.</li>
             </ul>
           </div>
           <div class="sk-panel sc-panel" role="tabpanel" id="sc-panel-cost" aria-labelledby="sc-tab-cost" aria-hidden="true" inert>
@@ -268,9 +269,9 @@
               <p>Platforms that cost less to run as they grow.</p>
             </div>
             <ul class="sc-points">
-                <li><b>gupshup.ai:</b> re-architected Convomate, a SaaS product, from single-tenant to multi-tenant with auto scaling, cutting EC2 costs by <strong>$24K/month</strong>.</li>
-                <li><b>gupshup.ai:</b> moved the product's production workloads to Kubernetes on AWS EKS with Helm, reducing the overall AWS bill by <strong>about 40%</strong>.</li>
-                <li><b>gupshup.ai:</b> lower logging costs by replacing heavy debug logs with tracing and metrics.</li>
+                <li><img class="sc-logo" src="assets/logos/gupshup.png" alt="" width="20" height="20" loading="lazy" /><b>gupshup.ai:</b> re-architected a SaaS product from single-tenant to multi-tenant with auto scaling, cutting EC2 costs by <strong>$24K/month</strong>.</li>
+                <li><img class="sc-logo" src="assets/logos/gupshup.png" alt="" width="20" height="20" loading="lazy" /><b>gupshup.ai:</b> moved the product's production workloads to Kubernetes on AWS EKS with Helm, reducing the overall AWS bill by <strong>about 40%</strong>.</li>
+                <li><img class="sc-logo" src="assets/logos/gupshup.png" alt="" width="20" height="20" loading="lazy" /><b>gupshup.ai:</b> lower logging costs by replacing heavy debug logs with tracing and metrics.</li>
             </ul>
           </div>
           <div class="sk-panel sc-panel" role="tabpanel" id="sc-panel-ai" aria-labelledby="sc-tab-ai" aria-hidden="true" inert>
@@ -279,9 +280,9 @@
               <p>LLM features running in production for real customers.</p>
             </div>
             <ul class="sc-points">
-                <li><b>gupshup.ai:</b> built Ethereal, an AI analytics product where customers query their data in plain language.</li>
-                <li><b>gupshup.ai:</b> OpenAI models over a Trino query layer, with tenant-isolated data access.</li>
-                <li><b>gupshup.ai:</b> tool-calling agents and model routing with MCP and LiteLLM.</li>
+                <li><img class="sc-logo" src="assets/logos/gupshup.png" alt="" width="20" height="20" loading="lazy" /><b>gupshup.ai:</b> built an AI analytics product where customers query their data in plain language.</li>
+                <li><img class="sc-logo" src="assets/logos/gupshup.png" alt="" width="20" height="20" loading="lazy" /><b>gupshup.ai:</b> OpenAI models over a Trino query layer, with tenant-isolated data access.</li>
+                <li><img class="sc-logo" src="assets/logos/gupshup.png" alt="" width="20" height="20" loading="lazy" /><b>gupshup.ai:</b> tool-calling agents and model routing with MCP and LiteLLM.</li>
             </ul>
           </div>
           <div class="sk-panel sc-panel" role="tabpanel" id="sc-panel-cross" aria-labelledby="sc-tab-cross" aria-hidden="true" inert>
@@ -290,14 +291,41 @@
               <p>Connecting software to devices, telephony and outside systems.</p>
             </div>
             <ul class="sc-points">
-                <li><b>Cerner:</b> built <strong>50+ lab medical device integrations</strong> with the EMR for hospitals in Kansas City, the UAE and Sydney.</li>
-                <li><b>Cerner:</b> integrated <strong>2 bedside device gateways</strong> connecting <strong>100+ bedside devices</strong>.</li>
-                <li><b>MakeMyTrip:</b> IVR call merge (customer–agent–partner) using Avaya's enterprise frameworks.</li>
-                <li><b>Paychex:</b> microservices that fetch tax rates from US federal agencies.</li>
-                <li><b>gupshup.ai:</b> a self-configuring Apache Camel routing layer for <strong>30% faster</strong> customer onboarding.</li>
+                <li><img class="sc-logo" src="assets/logos/oracle.png" alt="" width="20" height="20" loading="lazy" /><b>Cerner:</b> built <strong>50+ lab medical device integrations</strong> with the EMR for hospitals in Kansas City, the UAE and Sydney.</li>
+                <li><img class="sc-logo" src="assets/logos/oracle.png" alt="" width="20" height="20" loading="lazy" /><b>Cerner:</b> integrated <strong>2 bedside device gateways</strong> connecting <strong>100+ bedside devices</strong>.</li>
+                <li><img class="sc-logo" src="assets/logos/makemytrip.png" alt="" width="20" height="20" loading="lazy" /><b>MakeMyTrip:</b> IVR call merge (customer–agent–partner) using Avaya's enterprise frameworks.</li>
+                <li><img class="sc-logo" src="assets/logos/paychex.png" alt="" width="20" height="20" loading="lazy" /><b>Paychex:</b> microservices that fetch tax rates from US federal agencies.</li>
+                <li><img class="sc-logo" src="assets/logos/gupshup.png" alt="" width="20" height="20" loading="lazy" /><b>gupshup.ai:</b> a self-configuring Apache Camel routing layer for <strong>30% faster</strong> customer onboarding.</li>
             </ul>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- ENGINEERING CASE STUDIES -->
+    <section id="cases" class="section" aria-labelledby="cases-title">
+      <div class="container">
+        <h2 id="cases-title">Engineering case studies</h2>
+        <ul class="cs-grid">
+          <li><a class="cs-card" href="experience/photondb.html">
+            <p class="cs-org">gupshup.ai · in-house product</p>
+            <h3 class="cs-name">Distributed database <span class="cs-arrow" aria-hidden="true">↗</span></h3>
+            <p class="cs-line">Taking a database from a single node to a distributed system, benchmarked at 48K TPS.</p>
+            <ul class="cs-tags" aria-label="Topics"><li>Distributed database</li><li>Sharding</li><li>Replication</li><li>Failover</li></ul>
+          </a></li>
+          <li><a class="cs-card" href="experience/gupshup.html">
+            <p class="cs-org">gupshup.ai · SaaS product</p>
+            <h3 class="cs-name">Multi-tenant SaaS platform <span class="cs-arrow" aria-hidden="true">↗</span></h3>
+            <p class="cs-line">Re-architecting a platform for multi-tenancy and moving it to Kubernetes, saving $24K/month on EC2.</p>
+            <ul class="cs-tags" aria-label="Topics"><li>Multi-tenancy</li><li>EKS</li><li>Helm</li><li>Auto scaling</li></ul>
+          </a></li>
+          <li><a class="cs-card" href="experience/ethereal.html">
+            <p class="cs-org">gupshup.ai · AI product</p>
+            <h3 class="cs-name">AI analytics platform <span class="cs-arrow" aria-hidden="true">↗</span></h3>
+            <p class="cs-line">Letting customers in 40+ countries query their data in plain language.</p>
+            <ul class="cs-tags" aria-label="Topics"><li>LLMs</li><li>Trino</li><li>Data lake</li><li>Tenant isolation</li></ul>
+          </a></li>
+        </ul>
       </div>
     </section>
 
@@ -321,19 +349,19 @@
                 <div class="xp-impact">
                   <p class="xp-impact-label">Highlights</p>
                   <ul class="xp-points">
-                    <li class="xp-group"><a class="xp-proj" href="experience/gupshup.html" title="Know more about Convomate">Convomate <span aria-hidden="true">↗</span></a>
+                    <li class="xp-group"><a class="xp-proj" href="experience/gupshup.html" title="Read the case study">Multi-tenant SaaS platform <span aria-hidden="true">↗</span></a>
                       <ul class="xp-sub">
                       <li>Re-architected a single-tenant platform into a multi-tenant one with auto scaling, <strong>cutting EC2 costs by $24K/month</strong>.</li>
                       <li>Moved production workloads to Kubernetes on AWS EKS with Helm, <strong>reducing the overall AWS bill by about 40%</strong>.</li>
                       <li>Built a self-configuring Apache Camel routing layer, <strong>making new customer onboarding 30% faster</strong>.</li>
                       <li>Added OpenTelemetry tracing and automated testing, reaching <strong>99% test coverage</strong>.</li>
                       </ul></li>
-                    <li class="xp-group"><a class="xp-proj" href="experience/photondb.html" title="Know more about PhotonDB (distributed database)">PhotonDB (distributed database) <span aria-hidden="true">↗</span></a>
+                    <li class="xp-group"><a class="xp-proj" href="experience/photondb.html" title="Read the case study">Distributed database <span aria-hidden="true">↗</span></a>
                       <ul class="xp-sub">
                       <li>Co-engineered the move of an in-house database from a single node to a distributed system with horizontal sharding, replication and automatic failover (team of 4).</li>
                       <li>Reached <strong>48,000 transactions per second</strong> in AWS EC2 benchmarks.</li>
                       </ul></li>
-                    <li class="xp-group"><a class="xp-proj" href="experience/ethereal.html" title="Know more about Ethereal (AI analytics)">Ethereal (AI analytics) <span aria-hidden="true">↗</span></a>
+                    <li class="xp-group"><a class="xp-proj" href="experience/ethereal.html" title="Read the case study">AI analytics platform <span aria-hidden="true">↗</span></a>
                       <ul class="xp-sub">
                       <li>Built an AI-powered analytics platform where customers query their data in plain language.</li>
                       <li>Integrated OpenAI models with a Trino query layer and tenant-isolated data access for customers in <strong>40+ countries</strong>.</li>
@@ -434,19 +462,13 @@
             <a class="xp-logo-link" href="https://www.linkedin.com/school/400138/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img class="xp-logo" src="assets/logos/vit.png" alt="" width="40" height="40" loading="lazy" /></a>
             <h3 class="xp-name"><a href="https://www.linkedin.com/school/400138/" target="_blank" rel="noopener" title="Vellore Institute of Technology on LinkedIn">Vellore Institute of Technology <span class="xp-ext" aria-hidden="true">↗</span></a></h3>
             <p class="xp-meta">2016 – 2018 · <span class="xp-loc"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Vellore, India</span></p>
-            <div class="edu-detail"><p class="edu-degree">Master of Computer Applications (MCA)</p><div class="edu-stats"><div class="edu-stat"><span class="edu-num">8.61</span><span class="edu-lbl">CGPA</span></div></div></div>
+            <div class="edu-detail"><p class="edu-degree">Master of Computer Applications (MCA)</p><p class="edu-sub">Vellore Institute of Technology</p><div class="edu-stats"><div class="edu-stat"><span class="edu-num">8.61</span><span class="edu-lbl">CGPA</span></div></div></div>
           </li>
           <li class="xp-co">
             <a class="xp-logo-link" href="https://www.linkedin.com/school/the-heritage-academy/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img class="xp-logo" src="assets/logos/heritage.png" alt="" width="40" height="40" loading="lazy" /></a>
             <h3 class="xp-name"><a href="https://www.linkedin.com/school/the-heritage-academy/" target="_blank" rel="noopener" title="The Heritage Academy on LinkedIn">The Heritage Academy <span class="xp-ext" aria-hidden="true">↗</span></a></h3>
             <p class="xp-meta">2013 – 2016 · <span class="xp-loc"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Kolkata, India</span></p>
             <div class="edu-detail"><p class="edu-degree">Bachelor of Computer Applications (BCA)</p><p class="edu-sub">West Bengal University of Technology</p><div class="edu-stats"><div class="edu-stat"><span class="edu-num">8.24</span><span class="edu-lbl">CGPA</span></div></div></div>
-          </li>
-          <li class="xp-co">
-            <a class="xp-logo-link" href="https://www.linkedin.com/school/julien-day-school-kolkata/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img class="xp-logo xp-logo-plain" src="assets/logos/julien.png" alt="" width="40" height="40" loading="lazy" /></a>
-            <h3 class="xp-name"><a href="https://www.linkedin.com/school/julien-day-school-kolkata/" target="_blank" rel="noopener" title="Julien Day School on LinkedIn">Julien Day School <span class="xp-ext" aria-hidden="true">↗</span></a></h3>
-            <p class="xp-meta">Until 2013 · <span class="xp-loc"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Kolkata, India</span></p>
-            <div class="edu-detail"><p class="edu-degree">School (ISC and ICSE)</p><div class="edu-stats"><div class="edu-stat"><span class="edu-num">76.6%</span><span class="edu-lbl">Class 12 · 2013</span></div><div class="edu-stat"><span class="edu-num">76.4%</span><span class="edu-lbl">Class 10 · 2011</span></div></div></div>
           </li>
         </ol>
 
@@ -477,6 +499,6 @@
   </div>
 
   <a class="wa-fab" href="https://wa.me/919830830071?text=Hi%20Ashwani%2C%20I%20came%20across%20your%20portfolio%20and%20would%20like%20to%20connect." target="_blank" rel="noopener" aria-label="Chat on WhatsApp" data-tip="Chat on WhatsApp" data-tip-pos="left"><span class="fl-mask" style="--icon:url(../assets/icons/whatsapp.svg)" aria-hidden="true"></span></a>
-  <script src="js/main.js?v=85"></script>
+  <script src="js/main.js?v=86"></script>
 </body>
 </html>
