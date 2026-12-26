@@ -47,7 +47,7 @@ This file is a plain-text summary of the portfolio at https://ashwanigupta1993.g
   - Awards: Go Tripper of the Month (May 2022), Super Starter of the Quarter (Q1 2022), Smart Developer Award (Q3 2022).
 - Paychex, Bangalore (Sep 2021 – Mar 2022): Software Engineer II, Flex.
   - Built microservices that fetch tax rates from US federal agencies for the Flex payroll product.
-- Cerner Corporation (now Oracle), Bangalore (Jun 2018 – Sep 2021): Software Engineer II, Software Engineer I and Intern, Device Integration.
+- Cerner Corporation (now Oracle), Bangalore (Dec 2017 – Sep 2021): Software Engineer II, Software Engineer I and Intern (from Dec 2017), Device Integration.
   - Subject-matter expert in medical device driver development.
   - Built 50+ lab medical device integrations with the EMR for hospitals in Kansas City, the UAE and Sydney.
   - Integrated 2 bedside device gateways connecting 100+ bedside devices.
