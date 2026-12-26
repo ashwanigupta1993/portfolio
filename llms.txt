@@ -33,7 +33,7 @@ This file is a plain-text summary of the portfolio at https://ashwanigupta1993.g
 
 ## Work experience
 
-- gupshup.ai, Gurgaon (Jul 2023 – present): Senior Software Engineer II (Jun 2025 – present), Senior Software Engineer I (Jul 2023 – Jun 2025).
+- gupshup.ai, Gurgaon (Jul 2023 – present): Senior Software Engineer II (Jul 2026 – present), Senior Software Engineer I (Jul 2023 – Jun 2026).
   - Convomate: re-architected a single-tenant platform into a multi-tenant one with auto scaling, cutting EC2 costs by $24K/month.
   - Convomate: moved production workloads to Kubernetes on AWS EKS with Helm, reducing the overall AWS bill by about 40%.
   - Convomate: built a self-configuring Apache Camel routing layer, making new customer onboarding 30% faster; added OpenTelemetry tracing and automated testing, reaching 99% test coverage.
