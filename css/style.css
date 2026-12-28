@@ -49,6 +49,9 @@ p { margin: 0 0 1em; }
 .muted, .meta { color: var(--muted); }
 .meta { font-size: 0.9rem; margin: 0; }
 
+/* Tool and brand icons: all in one file, one request. --i on the element picks the icon (0 = first in assets/icons.svg) */
+:root { --icons: url("../assets/icons.svg?v=1"); }
+
 /* ---------- Navigation: floating bar (desktop, at the end of this file) / top bar (mobile) ---------- */
 svg.icon { width: 20px; height: 20px; flex: 0 0 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
@@ -349,7 +352,7 @@ html.has-toc { scroll-padding-top: 64px; }
 /* Brand logos tinted to the theme colour via mask */
 .pin-icon {
   width: 12px; height: 12px; flex: 0 0 12px; background-color: var(--accent);
-  -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat;
+  -webkit-mask: var(--icons) calc(var(--i) * 100% / 27) 0 / 3475% 100% no-repeat; mask: var(--icons) calc(var(--i) * 100% / 27) 0 / 3475% 100% no-repeat;
 }
 .pin-svg { width: 12px; height: 12px; flex: 0 0 12px; color: var(--accent); }
 
@@ -472,7 +475,7 @@ html.has-toc { scroll-padding-top: 64px; }
 .btn-icon { width: 14px; height: 14px; flex: 0 0 14px; }
 .btn-mask {
   display: inline-block; background-color: currentColor;
-  -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat;
+  -webkit-mask: var(--icons) calc(var(--i) * 100% / 27) 0 / 3475% 100% no-repeat; mask: var(--icons) calc(var(--i) * 100% / 27) 0 / 3475% 100% no-repeat;
 }
 
 /* Skills: capability cards */
@@ -607,7 +610,7 @@ a.xp-proj:hover { text-decoration: underline; text-underline-offset: 3px; }
 }
 .footer-links a:hover { color: var(--text); border-color: var(--accent); background: var(--accent-soft); }
 .footer-links svg, .footer-links .fl-mask { width: 17px; height: 17px; }
-.fl-mask { display: block; background-color: currentColor; -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat; }
+.fl-mask { display: block; background-color: currentColor; -webkit-mask: var(--icons) calc(var(--i) * 100% / 27) 0 / 3475% 100% no-repeat; mask: var(--icons) calc(var(--i) * 100% / 27) 0 / 3475% 100% no-repeat; }
 .has-toc .footer { padding: 1rem 0; }
 @media (max-width: 640px) {
   .footer-inner { flex-direction: column-reverse; text-align: center; }
@@ -1306,33 +1309,6 @@ main.case ~ .footer .footer-cta { display: none; }
 .h-with-ico { display: flex; align-items: center; gap: 0.55rem; }
 .h-ico { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; color: var(--muted); }
 
-/* ---------- Gentle 3D tilt (values set by js from phone motion or the mouse) ---------- */
-.hero-photo img { scale: 1.06; translate: calc(var(--gx, 0) * -12px) calc(var(--gy, 0) * -10px); }
-.sk-panels, .cs-grid, #education .edu-wrap { perspective: 1100px; }
-.sk-panel.active, .cs-card {
-  rotate: var(--gax, 0.0001) var(--gay, 0.0001) 0 calc(var(--gm, 0) * 4deg);
-  box-shadow: calc(var(--gx, 0) * -8px) calc(var(--gy, 0) * -8px + 10px) 28px -14px rgba(0, 0, 0, .35);
-}
-@media (prefers-reduced-motion: reduce) {
-  .hero-photo img { translate: none; scale: none; }
-  .sk-panel.active, .cs-card { rotate: none; }
-}
-
-/* ---------- Intro background: subtle 3D network (js/scene3d.js) ---------- */
-/* Faint behind the text, clearest in the gap between the text and the photo */
-.hero-net {
-  position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;
-  opacity: 0; transition: opacity 1.2s ease;
-  -webkit-mask-image: linear-gradient(to right, transparent 0, rgba(0,0,0,.22) 30%, #000 54%, #000 58%, transparent 74%), linear-gradient(to bottom, #000 60%, transparent 100%);
-  -webkit-mask-composite: source-in;
-          mask-image: linear-gradient(to right, transparent 0, rgba(0,0,0,.22) 30%, #000 54%, #000 58%, transparent 74%), linear-gradient(to bottom, #000 60%, transparent 100%);
-          mask-composite: intersect;
-}
-.hero-net.on { opacity: 1; }
-@media (max-width: 760px) { .hero-net { display: none; } }
-@media (prefers-reduced-motion: reduce) { .hero-net { transition: none; } }
-@media print { .hero-net { display: none; } }
-
 /* ---------- Fixed background (home page): only the content scrolls ---------- */
 /* --read goes from 0 (top of the page) to 1 as the content scrolls over the photo (js/main.js) */
 .backdrop {
@@ -1340,13 +1316,11 @@ main.case ~ .footer .footer-cta { display: none; }
   background: var(--bg-alt); transition: background 0.2s;
 }
 .backdrop .hero-photo { opacity: calc(1 - var(--read, 0) * 0.78); }
-.backdrop .hero-net { opacity: 0; }
-.backdrop .hero-net.on { opacity: calc(1 - var(--read, 0) * 0.45); }
 .has-backdrop .page { position: relative; }
 .has-backdrop .hero, .has-backdrop main > .section, .has-backdrop main > .section.sk-band, .has-backdrop .footer { background: none; }
 @media (max-width: 900px) { .backdrop { inset: 60px 0 0; } }
 @media (min-width: 761px) {
-  .backdrop .hero-photo { top: 0; bottom: 0; max-width: 50%; }
+  .backdrop .hero-photo { top: 0; bottom: 0; max-width: 50%; clip-path: inset(0 0 0 3px); } /* trim: hides a faint line at the photo edge */
   .backdrop .hero-photo img {
     -webkit-mask-image: linear-gradient(to right, transparent 5%, rgba(0,0,0,.12) 14%, rgba(0,0,0,.5) 27%, rgba(0,0,0,.9) 42%, #000 55%),
                         linear-gradient(to bottom, transparent 0%, #000 14%, #000 56%, transparent 82%);

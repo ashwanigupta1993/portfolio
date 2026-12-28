@@ -103,7 +103,6 @@
     ]
   }
   </script>
-  <link rel="stylesheet" href="css/style.css?v=101" />
   <script>
     // Dark by default; apply saved theme before paint to avoid a flash
     (function () {
@@ -111,16 +110,17 @@
       root.setAttribute("data-theme", localStorage.getItem("theme") === "light" ? "light" : "dark");
     })();
   </script>
+  <link rel="stylesheet" href="css/style.css?v=105" />
 </head>
 <body class="has-backdrop">
-  <!-- Fixed background: profile photo and 3D network. Only the content scrolls over it -->
+  <!-- Fixed background: profile photo. Only the content scrolls over it -->
   <div class="backdrop">
-    <div class="hero-photo"><img class="photo-dark" src="assets/profile-dark.jpg" alt="Portrait of Ashwani Gupta, Senior Software Engineer" width="900" height="900" fetchpriority="high" /><img class="photo-light" src="assets/profile-light.jpg" alt="Portrait of Ashwani Gupta, Senior Software Engineer" width="900" height="900" loading="lazy" /></div>
+    <div class="hero-photo"><img class="photo-dark" src="assets/profile-dark-720.jpg" alt="Portrait of Ashwani Gupta, Senior Software Engineer" width="720" height="720" fetchpriority="high" /><img class="photo-light" src="assets/profile-light-720.jpg" alt="Portrait of Ashwani Gupta, Senior Software Engineer" width="720" height="720" loading="lazy" /></div>
   </div>
 
   <header class="sidebar" id="sidebar">
     <div class="side-top">
-      <a href="#intro" class="brand" title="Ashwani Gupta"><span class="brand-mark"><img class="photo-dark" src="assets/profile-dark-160.jpg" alt="" width="40" height="40" /><img class="photo-light" src="assets/profile-light-160.jpg" alt="" width="40" height="40" loading="lazy" /></span><span class="label">Ashwani Gupta</span></a>
+      <a href="#intro" class="brand" title="Ashwani Gupta"><span class="brand-mark"><img class="photo-dark" src="assets/profile-dark-96.jpg" alt="" width="40" height="40" /><img class="photo-light" src="assets/profile-light-96.jpg" alt="" width="40" height="40" loading="lazy" /></span><span class="label">Ashwani Gupta</span></a>
       <button class="icon-btn menu-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
     <nav aria-label="Main">
@@ -181,7 +181,7 @@
             <div class="sk-text">
               <h3>Distributed Systems &amp; Backend Architecture</h3>
               <p>Designing high-throughput backend systems, event-driven architectures and distributed databases, with horizontal sharding, replication, failure detection and automatic failover.</p>
-              <ul class="sk-chips" aria-label="Tools"><li class="sk-ico" data-tip="Java 21"><span class="fl-mask" style="--icon:url(../assets/icons/openjdk.svg)" aria-hidden="true"></span><span class="visually-hidden">Java 21</span></li><li class="sk-ico" data-tip="Kafka"><span class="fl-mask" style="--icon:url(../assets/icons/apachekafka.svg)" aria-hidden="true"></span><span class="visually-hidden">Kafka</span></li><li class="sk-ico" data-tip="RabbitMQ"><span class="fl-mask" style="--icon:url(../assets/icons/rabbitmq.svg)" aria-hidden="true"></span><span class="visually-hidden">RabbitMQ</span></li><li class="sk-ico" data-tip="Spring Boot"><span class="fl-mask" style="--icon:url(../assets/icons/springboot.svg)" aria-hidden="true"></span><span class="visually-hidden">Spring Boot</span></li><li class="sk-ico" data-tip="MySQL"><span class="fl-mask" style="--icon:url(../assets/icons/mysql.svg)" aria-hidden="true"></span><span class="visually-hidden">MySQL</span></li><li class="sk-ico" data-tip="Redis"><span class="fl-mask" style="--icon:url(../assets/icons/redis.svg)" aria-hidden="true"></span><span class="visually-hidden">Redis</span></li><li><span class="sk-dot" aria-hidden="true"></span>Zookeeper</li><li><span class="sk-dot" aria-hidden="true"></span>Apache Thrift</li><li><span class="sk-dot" aria-hidden="true"></span>gRPC</li></ul>
+              <ul class="sk-chips" aria-label="Tools"><li class="sk-ico" data-tip="Java 21"><span class="fl-mask" style="--i:19" aria-hidden="true"></span><span class="visually-hidden">Java 21</span></li><li class="sk-ico" data-tip="Kafka"><span class="fl-mask" style="--i:2" aria-hidden="true"></span><span class="visually-hidden">Kafka</span></li><li class="sk-ico" data-tip="RabbitMQ"><span class="fl-mask" style="--i:22" aria-hidden="true"></span><span class="visually-hidden">RabbitMQ</span></li><li class="sk-ico" data-tip="Spring Boot"><span class="fl-mask" style="--i:25" aria-hidden="true"></span><span class="visually-hidden">Spring Boot</span></li><li class="sk-ico" data-tip="MySQL"><span class="fl-mask" style="--i:17" aria-hidden="true"></span><span class="visually-hidden">MySQL</span></li><li class="sk-ico" data-tip="Redis"><span class="fl-mask" style="--i:24" aria-hidden="true"></span><span class="visually-hidden">Redis</span></li><li><span class="sk-dot" aria-hidden="true"></span>Zookeeper</li><li><span class="sk-dot" aria-hidden="true"></span>Apache Thrift</li><li><span class="sk-dot" aria-hidden="true"></span>gRPC</li></ul>
             </div>
             <ul class="sc-points">
                 <li><img class="sc-logo" src="assets/logos/gupshup.png" alt="" width="20" height="20" loading="lazy" /><b>gupshup.ai:</b> co-engineered the move of an in-house database product from a single node to a distributed system with horizontal sharding, replication and automatic failover (team of 4).</li>
@@ -193,7 +193,7 @@
             <div class="sk-text">
               <h3>Cloud-Native Infrastructure &amp; Scalability</h3>
               <p>Architecting and running multi-tenant, cloud-native platforms on Kubernetes and AWS EKS: container orchestration, auto scaling, cost optimization and production workload migration.</p>
-              <ul class="sk-chips" aria-label="Tools"><li class="sk-ico" data-tip="Kubernetes"><span class="fl-mask" style="--icon:url(../assets/icons/kubernetes.svg)" aria-hidden="true"></span><span class="visually-hidden">Kubernetes</span></li><li class="sk-ico" data-tip="Helm"><span class="fl-mask" style="--icon:url(../assets/icons/helm.svg)" aria-hidden="true"></span><span class="visually-hidden">Helm</span></li><li class="sk-ico" data-tip="Docker"><span class="fl-mask" style="--icon:url(../assets/icons/docker.svg)" aria-hidden="true"></span><span class="visually-hidden">Docker</span></li><li class="sk-ico" data-tip="Apache Camel"><span class="fl-mask" style="--icon:url(../assets/icons/apache.svg)" aria-hidden="true"></span><span class="visually-hidden">Apache Camel</span></li><li><span class="sk-dot" aria-hidden="true"></span>AWS EC2</li><li><span class="sk-dot" aria-hidden="true"></span>AWS EKS</li></ul>
+              <ul class="sk-chips" aria-label="Tools"><li class="sk-ico" data-tip="Kubernetes"><span class="fl-mask" style="--i:14" aria-hidden="true"></span><span class="visually-hidden">Kubernetes</span></li><li class="sk-ico" data-tip="Helm"><span class="fl-mask" style="--i:13" aria-hidden="true"></span><span class="visually-hidden">Helm</span></li><li class="sk-ico" data-tip="Docker"><span class="fl-mask" style="--i:6" aria-hidden="true"></span><span class="visually-hidden">Docker</span></li><li class="sk-ico" data-tip="Apache Camel"><span class="fl-mask" style="--i:0" aria-hidden="true"></span><span class="visually-hidden">Apache Camel</span></li><li><span class="sk-dot" aria-hidden="true"></span>AWS EC2</li><li><span class="sk-dot" aria-hidden="true"></span>AWS EKS</li></ul>
             </div>
             <ul class="sc-points">
                 <li><img class="sc-logo" src="assets/logos/gupshup.png" alt="" width="20" height="20" loading="lazy" /><b>gupshup.ai:</b> re-architected a SaaS product from single-tenant to multi-tenant with auto scaling, cutting EC2 costs by <strong>$24K/month</strong>.</li>
@@ -205,7 +205,7 @@
             <div class="sk-text">
               <h3>AI, LLMs &amp; Agentic Applications</h3>
               <p>Building production AI applications with LLMs, tool-calling agents and model routing: natural-language analytics over enterprise data, with MCP for tool access.</p>
-              <ul class="sk-chips" aria-label="Tools"><li class="sk-ico" data-tip="Trino"><span class="fl-mask" style="--icon:url(../assets/icons/trino.svg)" aria-hidden="true"></span><span class="visually-hidden">Trino</span></li><li class="sk-ico" data-tip="Python"><span class="fl-mask" style="--icon:url(../assets/icons/python.svg)" aria-hidden="true"></span><span class="visually-hidden">Python</span></li><li><span class="sk-dot" aria-hidden="true"></span>OpenAI</li><li><span class="sk-dot" aria-hidden="true"></span>LiteLLM</li><li><span class="sk-dot" aria-hidden="true"></span>MCP</li></ul>
+              <ul class="sk-chips" aria-label="Tools"><li class="sk-ico" data-tip="Trino"><span class="fl-mask" style="--i:26" aria-hidden="true"></span><span class="visually-hidden">Trino</span></li><li class="sk-ico" data-tip="Python"><span class="fl-mask" style="--i:21" aria-hidden="true"></span><span class="visually-hidden">Python</span></li><li><span class="sk-dot" aria-hidden="true"></span>OpenAI</li><li><span class="sk-dot" aria-hidden="true"></span>LiteLLM</li><li><span class="sk-dot" aria-hidden="true"></span>MCP</li></ul>
             </div>
             <ul class="sc-points">
                 <li><img class="sc-logo" src="assets/logos/gupshup.png" alt="" width="20" height="20" loading="lazy" /><b>gupshup.ai:</b> built an AI analytics product where customers query their data in plain language.</li>
@@ -217,7 +217,7 @@
             <div class="sk-text">
               <h3>Reliability &amp; Observability</h3>
               <p>Distributed tracing, performance benchmarking, load testing, chaos engineering and automated quality gates, to find bottlenecks and failure modes before they reach production.</p>
-              <ul class="sk-chips" aria-label="Tools"><li class="sk-ico" data-tip="OpenTelemetry"><span class="fl-mask" style="--icon:url(../assets/icons/opentelemetry.svg)" aria-hidden="true"></span><span class="visually-hidden">OpenTelemetry</span></li><li class="sk-ico" data-tip="Grafana"><span class="fl-mask" style="--icon:url(../assets/icons/grafana.svg)" aria-hidden="true"></span><span class="visually-hidden">Grafana</span></li><li class="sk-ico" data-tip="Graylog"><span class="fl-mask" style="--icon:url(../assets/icons/graylog.svg)" aria-hidden="true"></span><span class="visually-hidden">Graylog</span></li><li><span class="sk-dot" aria-hidden="true"></span>Distributed tracing</li><li><span class="sk-dot" aria-hidden="true"></span>Chaos testing</li><li><span class="sk-dot" aria-hidden="true"></span>Load testing</li><li><span class="sk-dot" aria-hidden="true"></span>Automated testing</li></ul>
+              <ul class="sk-chips" aria-label="Tools"><li class="sk-ico" data-tip="OpenTelemetry"><span class="fl-mask" style="--i:20" aria-hidden="true"></span><span class="visually-hidden">OpenTelemetry</span></li><li class="sk-ico" data-tip="Grafana"><span class="fl-mask" style="--i:11" aria-hidden="true"></span><span class="visually-hidden">Grafana</span></li><li class="sk-ico" data-tip="Graylog"><span class="fl-mask" style="--i:12" aria-hidden="true"></span><span class="visually-hidden">Graylog</span></li><li><span class="sk-dot" aria-hidden="true"></span>Distributed tracing</li><li><span class="sk-dot" aria-hidden="true"></span>Chaos testing</li><li><span class="sk-dot" aria-hidden="true"></span>Load testing</li><li><span class="sk-dot" aria-hidden="true"></span>Automated testing</li></ul>
             </div>
             <ul class="sc-points">
                 <li><img class="sc-logo" src="assets/logos/gupshup.png" alt="" width="20" height="20" loading="lazy" /><b>gupshup.ai:</b> benchmarked an in-house distributed database product at <strong>48,000 transactions per second</strong> on AWS EC2.</li>
@@ -230,7 +230,7 @@
             <div class="sk-text">
               <h3>Full-Stack Development &amp; Integrations</h3>
               <p>End-to-end applications across backend services, REST APIs and web interfaces, from design and build through deployment and production support.</p>
-              <ul class="sk-chips" aria-label="Tools"><li class="sk-ico" data-tip="Java"><span class="fl-mask" style="--icon:url(../assets/icons/openjdk.svg)" aria-hidden="true"></span><span class="visually-hidden">Java</span></li><li class="sk-ico" data-tip="Spring Boot"><span class="fl-mask" style="--icon:url(../assets/icons/springboot.svg)" aria-hidden="true"></span><span class="visually-hidden">Spring Boot</span></li><li class="sk-ico" data-tip="Node.js"><span class="fl-mask" style="--icon:url(../assets/icons/nodedotjs.svg)" aria-hidden="true"></span><span class="visually-hidden">Node.js</span></li><li class="sk-ico" data-tip="React"><span class="fl-mask" style="--icon:url(../assets/icons/react.svg)" aria-hidden="true"></span><span class="visually-hidden">React</span></li><li class="sk-ico" data-tip="Python"><span class="fl-mask" style="--icon:url(../assets/icons/python.svg)" aria-hidden="true"></span><span class="visually-hidden">Python</span></li><li class="sk-ico" data-tip="MySQL"><span class="fl-mask" style="--icon:url(../assets/icons/mysql.svg)" aria-hidden="true"></span><span class="visually-hidden">MySQL</span></li><li class="sk-ico" data-tip="Redis"><span class="fl-mask" style="--icon:url(../assets/icons/redis.svg)" aria-hidden="true"></span><span class="visually-hidden">Redis</span></li></ul>
+              <ul class="sk-chips" aria-label="Tools"><li class="sk-ico" data-tip="Java"><span class="fl-mask" style="--i:19" aria-hidden="true"></span><span class="visually-hidden">Java</span></li><li class="sk-ico" data-tip="Spring Boot"><span class="fl-mask" style="--i:25" aria-hidden="true"></span><span class="visually-hidden">Spring Boot</span></li><li class="sk-ico" data-tip="Node.js"><span class="fl-mask" style="--i:18" aria-hidden="true"></span><span class="visually-hidden">Node.js</span></li><li class="sk-ico" data-tip="React"><span class="fl-mask" style="--i:23" aria-hidden="true"></span><span class="visually-hidden">React</span></li><li class="sk-ico" data-tip="Python"><span class="fl-mask" style="--i:21" aria-hidden="true"></span><span class="visually-hidden">Python</span></li><li class="sk-ico" data-tip="MySQL"><span class="fl-mask" style="--i:17" aria-hidden="true"></span><span class="visually-hidden">MySQL</span></li><li class="sk-ico" data-tip="Redis"><span class="fl-mask" style="--i:24" aria-hidden="true"></span><span class="visually-hidden">Redis</span></li></ul>
             </div>
             <ul class="sc-points">
                 <li><img class="sc-logo" src="assets/logos/oracle.png" alt="" width="20" height="20" loading="lazy" /><b>Cerner:</b> built <strong>50+ lab medical device integrations</strong> with the EMR for hospitals in Kansas City, the UAE and Sydney.</li>
@@ -245,7 +245,7 @@
               <h3>Delivery &amp; Upkeep</h3>
               <p>CI/CD automation, release management, production troubleshooting and root-cause analysis that keep quality and reliability improving.</p>
             </div>
-            <ul class="sk-chips" aria-label="Tools"><li class="sk-ico" data-tip="Helm"><span class="fl-mask" style="--icon:url(../assets/icons/helm.svg)" aria-hidden="true"></span><span class="visually-hidden">Helm</span></li><li class="sk-ico" data-tip="Git"><span class="fl-mask" style="--icon:url(../assets/icons/git.svg)" aria-hidden="true"></span><span class="visually-hidden">Git</span></li><li class="sk-ico" data-tip="Gradle"><span class="fl-mask" style="--icon:url(../assets/icons/gradle.svg)" aria-hidden="true"></span><span class="visually-hidden">Gradle</span></li><li class="sk-ico" data-tip="Maven"><span class="fl-mask" style="--icon:url(../assets/icons/apachemaven.svg)" aria-hidden="true"></span><span class="visually-hidden">Maven</span></li><li><span class="sk-dot" aria-hidden="true"></span>TDD</li></ul>
+            <ul class="sk-chips" aria-label="Tools"><li class="sk-ico" data-tip="Helm"><span class="fl-mask" style="--i:13" aria-hidden="true"></span><span class="visually-hidden">Helm</span></li><li class="sk-ico" data-tip="Git"><span class="fl-mask" style="--i:8" aria-hidden="true"></span><span class="visually-hidden">Git</span></li><li class="sk-ico" data-tip="Gradle"><span class="fl-mask" style="--i:10" aria-hidden="true"></span><span class="visually-hidden">Gradle</span></li><li class="sk-ico" data-tip="Maven"><span class="fl-mask" style="--i:3" aria-hidden="true"></span><span class="visually-hidden">Maven</span></li><li><span class="sk-dot" aria-hidden="true"></span>TDD</li></ul>
           </div>
           <div class="sk-panel" role="tabpanel" id="sk-panel-people" aria-labelledby="sk-tab-people" aria-hidden="true" inert>
             <div class="sk-text">
@@ -446,10 +446,10 @@
       </div>
       <ul class="footer-links">
         <li><a href="https://www.linkedin.com/in/ashwani-gupta-34a938116/" target="_blank" rel="noopener" aria-label="LinkedIn" data-tip="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a></li>
-        <li><a href="https://github.com/ashwanigupta1993" target="_blank" rel="noopener" aria-label="GitHub" data-tip="GitHub"><span class="fl-mask" style="--icon:url(../assets/icons/github.svg)" aria-hidden="true"></span></a></li>
-        <li><a href="https://leetcode.com/u/ashwanigupta30/" target="_blank" rel="noopener" aria-label="LeetCode" data-tip="LeetCode"><span class="fl-mask" style="--icon:url(../assets/icons/leetcode.svg)" aria-hidden="true"></span></a></li>
+        <li><a href="https://github.com/ashwanigupta1993" target="_blank" rel="noopener" aria-label="GitHub" data-tip="GitHub"><span class="fl-mask" style="--i:9" aria-hidden="true"></span></a></li>
+        <li><a href="https://leetcode.com/u/ashwanigupta30/" target="_blank" rel="noopener" aria-label="LeetCode" data-tip="LeetCode"><span class="fl-mask" style="--i:16" aria-hidden="true"></span></a></li>
         <li><a href="mailto:ashwanigupta9830@gmail.com" aria-label="Email" data-tip="Email"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><polyline points="3 7 12 13 21 7"/></svg></a></li>
-        <li><a href="https://wa.me/919830830071?text=Hi%20Ashwani%2C%20I%20came%20across%20your%20portfolio%20and%20would%20like%20to%20connect." target="_blank" rel="noopener" aria-label="WhatsApp" data-tip="WhatsApp"><span class="fl-mask" style="--icon:url(../assets/icons/whatsapp.svg)" aria-hidden="true"></span></a></li>
+        <li><a href="https://wa.me/919830830071?text=Hi%20Ashwani%2C%20I%20came%20across%20your%20portfolio%20and%20would%20like%20to%20connect." target="_blank" rel="noopener" aria-label="WhatsApp" data-tip="WhatsApp"><span class="fl-mask" style="--i:27" aria-hidden="true"></span></a></li>
         <li><a href="assets/Ashwani-Gupta-Resume.pdf" download aria-label="Download resume" data-tip="Download resume"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><polyline points="7 10 12 15 17 10"/><path d="M5 21h14"/></svg></a></li>
       </ul>
     </div>
@@ -457,7 +457,7 @@
 
   </div>
 
-  <a class="wa-fab" href="https://wa.me/919830830071?text=Hi%20Ashwani%2C%20I%20came%20across%20your%20portfolio%20and%20would%20like%20to%20connect." target="_blank" rel="noopener" aria-label="Chat on WhatsApp" data-tip="Chat on WhatsApp" data-tip-pos="left"><span class="fl-mask" style="--icon:url(../assets/icons/whatsapp.svg)" aria-hidden="true"></span></a>
-  <script src="js/main.js?v=98"></script>
+  <a class="wa-fab" href="https://wa.me/919830830071?text=Hi%20Ashwani%2C%20I%20came%20across%20your%20portfolio%20and%20would%20like%20to%20connect." target="_blank" rel="noopener" aria-label="Chat on WhatsApp" data-tip="Chat on WhatsApp" data-tip-pos="left"><span class="fl-mask" style="--i:27" aria-hidden="true"></span></a>
+  <script src="js/main.js?v=101"></script>
 </body>
 </html>

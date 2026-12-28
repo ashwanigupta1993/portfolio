@@ -314,7 +314,7 @@ if (yearEl) yearEl.textContent = new Date().getFullYear();
         '<p class="mail-pop-or">Or reach me on</p>' +
         '<div class="mail-pop-actions">' +
           '<a class="mail-pop-btn" target="_blank" rel="noopener" href="https://wa.me/919830830071?text=Hi%20Ashwani%2C%20I%20came%20across%20your%20portfolio%20and%20would%20like%20to%20connect.">' +
-            '<span class="fl-mask" style="--icon:url(../assets/icons/whatsapp.svg)" aria-hidden="true"></span><span>WhatsApp</span></a>' +
+            '<span class="fl-mask" style="--i:27" aria-hidden="true"></span><span>WhatsApp</span></a>' +
           '<a class="mail-pop-btn" target="_blank" rel="noopener" href="https://www.linkedin.com/in/ashwani-gupta-34a938116/">' +
             '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg><span>LinkedIn</span></a>' +
         '</div>' +
@@ -397,51 +397,6 @@ if (yearEl) yearEl.textContent = new Date().getFullYear();
   window.addEventListener("resize", function () { if (anchor) place(); });
 })();
 
-/* Gentle 3D tilt: follows phone motion (gyroscope) or the mouse on desktop */
-(function () {
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  var root = document.documentElement;
-  var tx = 0, ty = 0, cx = 0, cy = 0, running = false, base = null;
-  function clamp(v) { return Math.max(-1, Math.min(1, v)); }
-  function tick() {
-    cx += (tx - cx) * 0.08; cy += (ty - cy) * 0.08;
-    var m = Math.min(1, Math.sqrt(cx * cx + cy * cy));
-    root.style.setProperty("--gx", cx.toFixed(3));
-    root.style.setProperty("--gy", cy.toFixed(3));
-    root.style.setProperty("--gax", (-cy + 0.0001).toFixed(4));
-    root.style.setProperty("--gay", (cx + 0.0001).toFixed(4));
-    root.style.setProperty("--gm", m.toFixed(3));
-    if (Math.abs(tx - cx) > 0.001 || Math.abs(ty - cy) > 0.001) requestAnimationFrame(tick);
-    else running = false;
-  }
-  function set(x, y) { tx = clamp(x); ty = clamp(y); if (!running) { running = true; requestAnimationFrame(tick); } }
-
-  function onOrient(e) {
-    if (e.beta == null || e.gamma == null) return;
-    if (base === null) base = e.beta;
-    base += (e.beta - base) * 0.01;            // slowly re-centre to how the phone is held
-    set(e.gamma / 25, (e.beta - base) / 25);
-  }
-  var DOE = window.DeviceOrientationEvent;
-  if (DOE && typeof DOE.requestPermission === "function") {
-    // iPhone: motion access must be asked for after a tap
-    var ask = function () {
-      document.removeEventListener("click", ask);
-      DOE.requestPermission().then(function (r) { if (r === "granted") window.addEventListener("deviceorientation", onOrient); }).catch(function () {});
-    };
-    document.addEventListener("click", ask);
-  } else if (DOE) {
-    window.addEventListener("deviceorientation", onOrient);
-  }
-
-  if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-    window.addEventListener("pointermove", function (e) {
-      set((e.clientX / window.innerWidth - 0.5) * 1.2, (e.clientY / window.innerHeight - 0.5) * 1.2);
-    }, { passive: true });
-    document.addEventListener("pointerleave", function () { set(0, 0); });
-  }
-})();
-
 // Fixed background: the photo stays put and dims as the content scrolls over it, so text stays readable
 (function () {
   var backdrop = document.querySelector(".backdrop");
@@ -458,13 +413,4 @@ if (yearEl) yearEl.textContent = new Date().getFullYear();
   window.addEventListener("scroll", queue, { passive: true });
   window.addEventListener("resize", queue);
   update();
-})();
-
-// Intro background: subtle 3D network. Wide screens with WebGL only; the page is complete without it
-(function () {
-  var hero = document.querySelector(".backdrop") || document.querySelector(".hero");
-  if (!hero || location.protocol === "file:" || !window.matchMedia("(min-width: 761px)").matches) return;
-  if (navigator.connection && navigator.connection.saveData) return;
-  var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  import("./scene3d.js?v=2").then(function (m) { m.start(hero, still); }).catch(function () {});
 })();

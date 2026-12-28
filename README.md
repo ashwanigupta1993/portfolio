@@ -38,3 +38,7 @@ Search `index.html` for `PLACEHOLDER`:
 For this repo the site will be at https://ashwanigupta1993.github.io/portfolio/ once Pages is on.
 
 Every push to `main` updates the site. Netlify and Cloudflare Pages also work for free: drag and drop the folder, or connect the repo, with no build command.
+
+## Icons
+
+Tool and brand icons are combined in `assets/icons.svg` (one request). `--i:N` on an element picks the Nth icon, starting at 0 in the order they appear in that file. The single files in `assets/icons/` are the originals and are not loaded by the pages. When adding an icon, place it 30 units after the last one and update the file width and the icon count in the three mask rules in `css/style.css`.
