@@ -8,24 +8,6 @@ if (themeBtn) themeBtn.addEventListener("click", function () {
   localStorage.setItem("theme", next);
 });
 
-// Sidebar collapse (desktop): icons only when collapsed, remembered
-(function () {
-  var btn = document.querySelector(".collapse-toggle");
-  if (!btn) return;
-  function sync() {
-    var collapsed = root.classList.contains("side-collapsed");
-    btn.setAttribute("aria-expanded", String(!collapsed));
-    btn.setAttribute("aria-label", collapsed ? "Expand sidebar" : "Collapse sidebar");
-    btn.title = btn.getAttribute("aria-label");
-  }
-  btn.addEventListener("click", function () {
-    var collapsed = root.classList.toggle("side-collapsed");
-    localStorage.setItem("sidebar", collapsed ? "collapsed" : "expanded");
-    sync();
-  });
-  sync();
-})();
-
 // Mobile menu
 (function () {
   var toggle = document.querySelector(".menu-toggle");
@@ -45,25 +27,91 @@ if (themeBtn) themeBtn.addEventListener("click", function () {
   });
 })();
 
-// Highlight the nav link for the section in view
+// Desktop menu: closed it shows the photo and the current section; a click slides it open
 (function () {
-  var navLinks = document.querySelectorAll(".nav-links a");
-  var byId = {};
-  navLinks.forEach(function (a) { byId[a.getAttribute("href").slice(1)] = a; });
+  var root = document.documentElement, bar = document.getElementById("sidebar");
+  var brand = bar && bar.querySelector(".brand");
+  if (!brand) return;
+  var wide = window.matchMedia("(min-width: 901px)");
+  if (!bar.querySelector('.nav-links a[href^="#"]')) root.classList.add("nav-none");
 
-  var observer = new IntersectionObserver(function (entries) {
-    entries.forEach(function (entry) {
-      if (!entry.isIntersecting) return;
-      navLinks.forEach(function (a) { a.classList.remove("active"); });
-      var link = byId[entry.target.id];
-      if (link) link.classList.add("active");
-    });
-  }, { rootMargin: "-40% 0px -55% 0px" });
+  function setOpen(open) {
+    root.classList.toggle("nav-mini", !open);
+    brand.setAttribute("aria-expanded", String(open));
+    brand.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    brand.title = open ? "Close menu" : "Open menu";
+  }
+  function sync() {
+    if (wide.matches) {
+      brand.setAttribute("role", "button");
+      brand.setAttribute("aria-controls", "nav-links");
+      setOpen(false);
+    } else { // phones and tablets: the photo is a plain link again
+      root.classList.remove("nav-mini");
+      ["role", "aria-controls", "aria-expanded", "aria-label"].forEach(function (a) { brand.removeAttribute(a); });
+      brand.title = "Ashwani Gupta";
+    }
+  }
+  function isOpen() { return !root.classList.contains("nav-mini"); }
 
-  Object.keys(byId).forEach(function (id) {
-    var el = document.getElementById(id);
-    if (el) observer.observe(el);
+  bar.addEventListener("click", function (e) {
+    if (!wide.matches) return;
+    if (!isOpen()) { e.preventDefault(); e.stopPropagation(); setOpen(true); }
+    else if (e.target.closest(".brand")) { e.preventDefault(); setOpen(false); }
+    else if (e.target.closest(".nav-links a")) setOpen(false);
+  }, true);
+  brand.addEventListener("keydown", function (e) {
+    if (wide.matches && e.key === " ") { e.preventDefault(); brand.click(); }
   });
+  document.addEventListener("click", function (e) {
+    if (wide.matches && isOpen() && !bar.contains(e.target)) setOpen(false);
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && wide.matches && isOpen()) { setOpen(false); brand.focus(); }
+  });
+  wide.addEventListener("change", sync);
+  sync();
+})();
+
+// Highlight the menu link (or sub-link) for the section in view
+(function () {
+  var items = [];
+  document.querySelectorAll('.nav-links a[href^="#"]').forEach(function (a) {
+    var el = document.getElementById(a.getAttribute("href").slice(1));
+    if (el) items.push({ a: a, el: el });
+  });
+  if (!items.length) return;
+  var locked = null, queued = false; // locked: set when a link is clicked, cleared when the reader scrolls themselves
+
+  function setActive(item) {
+    items.forEach(function (it) {
+      var on = it === item;
+      it.a.classList.toggle("active", on);
+      if (on) it.a.setAttribute("aria-current", "location"); else it.a.removeAttribute("aria-current");
+      // The parent of the current sub-link stays lightly marked
+      var sub = it.a.parentNode.querySelector(".nav-sub");
+      it.a.classList.toggle("in-group", !!sub && !on && sub.contains(item.a));
+    });
+  }
+  function update() {
+    queued = false;
+    if (locked) return setActive(locked);
+    var line = window.innerHeight * 0.35, current = items[0];
+    items.forEach(function (it) { if (it.el.getBoundingClientRect().top <= line) current = it; });
+    // At the very bottom, the last section may never reach the line: highlight it anyway
+    if (window.scrollY > 0 && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) current = items[items.length - 1];
+    setActive(current);
+  }
+  function queue() { if (!queued) { queued = true; requestAnimationFrame(update); } }
+  items.forEach(function (it) {
+    it.a.addEventListener("click", function () { locked = it; setActive(it); });
+  });
+  ["wheel", "touchmove", "keydown", "pointerdown"].forEach(function (ev) {
+    window.addEventListener(ev, function () { locked = null; }, { passive: true });
+  });
+  window.addEventListener("scroll", queue, { passive: true });
+  window.addEventListener("resize", queue);
+  update();
 })();
 
 // Case-study pages: highlight the sticky in-page nav link for the section in view
@@ -109,6 +157,7 @@ document.querySelectorAll(".sk-tabs").forEach(function (list) {
   var section = list.closest("section") || list;
   var every = parseInt(list.getAttribute("data-interval"), 10) || 3000;
   var current = 0, timer = null, inView = false;
+  var phone = window.matchMedia("(max-width: 760px)");
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function moveIndicator() {
@@ -140,7 +189,8 @@ document.querySelectorAll(".sk-tabs").forEach(function (list) {
   }
   function run() {
     clearInterval(timer); timer = null;
-    if (reduce || !inView || document.hidden) return;
+    // Phones: each panel is as tall as its own content, so rotating would make the page jump
+    if (reduce || phone.matches || !inView || document.hidden) return;
     timer = setInterval(function () { select((current + 1) % tabs.length); }, every);
   }
 
@@ -155,7 +205,7 @@ document.querySelectorAll(".sk-tabs").forEach(function (list) {
     });
   });
   document.addEventListener("visibilitychange", run);
-  window.addEventListener("resize", moveIndicator);
+  window.addEventListener("resize", function () { moveIndicator(); if (phone.matches !== !timer) run(); });
   if ("IntersectionObserver" in window) {
     new IntersectionObserver(function (es) { inView = es[0].isIntersecting; run(); }, { threshold: 0.4 }).observe(section);
   }
@@ -237,27 +287,6 @@ if (yearEl) yearEl.textContent = new Date().getFullYear();
     io.observe(el);
   });
   document.documentElement.classList.add("js-reveal");
-})();
-
-// Sidebar: a small marker slides to the link for the section in view
-(function () {
-  var list = document.getElementById("nav-links");
-  if (!list) return;
-  var ind = document.createElement("span");
-  ind.className = "nav-ind";
-  ind.setAttribute("aria-hidden", "true");
-  list.appendChild(ind);
-  function place() {
-    var a = list.querySelector("a.active");
-    if (!a) { ind.style.opacity = "0"; return; }
-    var h = a.offsetHeight * 0.55;
-    ind.style.height = h + "px";
-    ind.style.transform = "translateY(" + (a.offsetTop + (a.offsetHeight - h) / 2) + "px)";
-    ind.style.opacity = "1";
-  }
-  new MutationObserver(place).observe(list, { subtree: true, attributes: true, attributeFilter: ["class"] });
-  window.addEventListener("resize", place);
-  place();
 })();
 
 // Email links: a small popup to copy the address or open the mail app
@@ -413,9 +442,27 @@ if (yearEl) yearEl.textContent = new Date().getFullYear();
   }
 })();
 
+// Fixed background: the photo stays put and dims as the content scrolls over it, so text stays readable
+(function () {
+  var backdrop = document.querySelector(".backdrop");
+  if (!backdrop) return;
+  var queued = false;
+  function update() {
+    queued = false;
+    // Phones: the text passes straight over the face, so dim sooner
+    var span = window.innerHeight * (window.innerWidth <= 760 ? 0.2 : 0.6);
+    var p = Math.max(0, Math.min(1, window.scrollY / span));
+    backdrop.style.setProperty("--read", p.toFixed(3));
+  }
+  function queue() { if (!queued) { queued = true; requestAnimationFrame(update); } }
+  window.addEventListener("scroll", queue, { passive: true });
+  window.addEventListener("resize", queue);
+  update();
+})();
+
 // Intro background: subtle 3D network. Wide screens with WebGL only; the page is complete without it
 (function () {
-  var hero = document.querySelector(".hero");
+  var hero = document.querySelector(".backdrop") || document.querySelector(".hero");
   if (!hero || location.protocol === "file:" || !window.matchMedia("(min-width: 761px)").matches) return;
   if (navigator.connection && navigator.connection.saveData) return;
   var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;

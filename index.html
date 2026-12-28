@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-/9d//9LHNIjkJuPtpX8z0bT4dOohMuduzr49NSUL/G4='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ptz3OsYAlMgZxbJpRZrIQceB/yngDV4yuXtrjZeOyB8='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Ashwani Gupta · Senior Software Engineer</title>
   <meta name="description" content="Senior Software Engineer in distributed systems, backend architecture and AI engineering. 8+ years at gupshup.ai, MakeMyTrip, Paychex and Cerner (Oracle). India, Remote." />
@@ -103,26 +103,34 @@
     ]
   }
   </script>
-  <link rel="stylesheet" href="css/style.css?v=93" />
+  <link rel="stylesheet" href="css/style.css?v=101" />
   <script>
-    // Dark by default; apply saved theme and sidebar state before paint to avoid a flash
+    // Dark by default; apply saved theme before paint to avoid a flash
     (function () {
       var root = document.documentElement;
       root.setAttribute("data-theme", localStorage.getItem("theme") === "light" ? "light" : "dark");
-      if (localStorage.getItem("sidebar") === "collapsed") root.classList.add("side-collapsed");
     })();
   </script>
 </head>
-<body>
+<body class="has-backdrop">
+  <!-- Fixed background: profile photo and 3D network. Only the content scrolls over it -->
+  <div class="backdrop">
+    <div class="hero-photo"><img class="photo-dark" src="assets/profile-dark.jpg" alt="Ashwani Gupta" width="900" height="900" /><img class="photo-light" src="assets/profile-light.jpg" alt="Ashwani Gupta" width="900" height="900" /></div>
+  </div>
+
   <header class="sidebar" id="sidebar">
     <div class="side-top">
       <a href="#intro" class="brand" title="Ashwani Gupta"><span class="brand-mark"><img class="photo-dark" src="assets/profile-dark.jpg" alt="" width="40" height="40" /><img class="photo-light" src="assets/profile-light.jpg" alt="" width="40" height="40" /></span><span class="label">Ashwani Gupta</span></a>
-      <button class="icon-btn collapse-toggle" aria-label="Collapse sidebar" aria-expanded="true" title="Collapse sidebar"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 6 9 12 15 18"/></svg></button>
       <button class="icon-btn menu-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
     <nav aria-label="Main">
       <ul id="nav-links" class="nav-links">
-          <li><a href="#intro" title="Intro"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></svg><span class="label">Intro</span></a></li>
+          <li><a href="#intro" title="Intro"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></svg><span class="label">Intro</span></a>
+            <ul class="nav-sub">
+              <li><a href="#skills" title="Expertise"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 4 8l8 4 8-4-8-4"/><path d="m4 12 8 4 8-4"/><path d="m4 16 8 4 8-4"/></svg><span class="label">Expertise</span></a></li>
+              <li><a href="#cases" title="Case studies"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2z"/><path d="M9 9h1"/><path d="M9 13h6"/><path d="M9 17h6"/></svg><span class="label">Case studies</span></a></li>
+            </ul>
+          </li>
           <li><a href="#experience" title="Career"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg><span class="label">Career</span></a></li>
           <li><a href="#education" title="Academics"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg><span class="label">Academics</span></a></li>
       </ul>
@@ -137,7 +145,6 @@
   <main id="top">
     <!-- HERO -->
     <section class="hero" id="intro">
-      <div class="hero-photo" aria-hidden="false"><img class="photo-dark" src="assets/profile-dark.jpg" alt="Ashwani Gupta" width="900" height="900" /><img class="photo-light" src="assets/profile-light.jpg" alt="Ashwani Gupta" width="900" height="900" /></div>
       <div class="container hero-inner">
         <div>
           <p class="eyebrow">Hello, I'm</p>
@@ -451,6 +458,6 @@
   </div>
 
   <a class="wa-fab" href="https://wa.me/919830830071?text=Hi%20Ashwani%2C%20I%20came%20across%20your%20portfolio%20and%20would%20like%20to%20connect." target="_blank" rel="noopener" aria-label="Chat on WhatsApp" data-tip="Chat on WhatsApp" data-tip-pos="left"><span class="fl-mask" style="--icon:url(../assets/icons/whatsapp.svg)" aria-hidden="true"></span></a>
-  <script src="js/main.js?v=92"></script>
+  <script src="js/main.js?v=98"></script>
 </body>
 </html>

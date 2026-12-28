@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-/9d//9LHNIjkJuPtpX8z0bT4dOohMuduzr49NSUL/G4='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ptz3OsYAlMgZxbJpRZrIQceB/yngDV4yuXtrjZeOyB8='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>gupshup.ai · PhotonDB case study · Ashwani Gupta</title>
   <meta name="description" content="Ashwani Gupta's work on PhotonDB, gupshup.ai's in-house distributed database: sharding, replication, failover and performance." />
@@ -79,13 +79,12 @@
     ]
   }
   </script>
-  <link rel="stylesheet" href="../css/style.css?v=90" />
+  <link rel="stylesheet" href="../css/style.css?v=101" />
   <script>
-    // Dark by default; apply saved theme and sidebar state before paint to avoid a flash
+    // Dark by default; apply saved theme before paint to avoid a flash
     (function () {
       var root = document.documentElement;
       root.setAttribute("data-theme", localStorage.getItem("theme") === "light" ? "light" : "dark");
-      if (localStorage.getItem("sidebar") === "collapsed") root.classList.add("side-collapsed");
     })();
   </script>
 </head>
@@ -93,7 +92,6 @@
   <header class="sidebar" id="sidebar">
     <div class="side-top">
       <a href="../index.html#intro" class="brand" title="Ashwani Gupta"><span class="brand-mark"><img class="photo-dark" src="../assets/profile-dark.jpg" alt="" width="40" height="40" /><img class="photo-light" src="../assets/profile-light.jpg" alt="" width="40" height="40" /></span><span class="label">Ashwani Gupta</span></a>
-      <button class="icon-btn collapse-toggle" aria-label="Collapse sidebar" aria-expanded="true" title="Collapse sidebar"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 6 9 12 15 18"/></svg></button>
       <button class="icon-btn menu-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
     <nav aria-label="Main">
@@ -265,6 +263,6 @@
   </div>
 
   <a class="wa-fab" href="https://wa.me/919830830071?text=Hi%20Ashwani%2C%20I%20came%20across%20your%20portfolio%20and%20would%20like%20to%20connect." target="_blank" rel="noopener" aria-label="Chat on WhatsApp" data-tip="Chat on WhatsApp" data-tip-pos="left"><span class="fl-mask" style="--icon:url(../assets/icons/whatsapp.svg)" aria-hidden="true"></span></a>
-  <script src="../js/main.js?v=90"></script>
+  <script src="../js/main.js?v=98"></script>
 </body>
 </html>

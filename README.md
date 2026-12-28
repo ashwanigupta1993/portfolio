@@ -5,7 +5,7 @@ A simple static portfolio site built from my resume. It uses plain HTML, CSS and
 ```
 index.html      page content (all sections)
 css/style.css   styles, light/dark themes, responsive layout
-js/main.js      theme toggle, sidebar collapse, mobile menu, active-section highlight
+js/main.js      theme toggle, mobile menu, active-section highlight
 ```
 
 ## Run locally
