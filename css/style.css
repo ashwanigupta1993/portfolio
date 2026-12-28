@@ -704,7 +704,7 @@ a.xp-proj:hover { text-decoration: underline; text-underline-offset: 3px; }
 .hero .title { margin-bottom: 0.2rem; }
 .hero-loc { display: flex; align-items: center; gap: 0.35rem; margin: 0 0 0.9rem; font-size: 0.88rem; color: var(--muted); }
 .hero-loc svg { width: 15px; height: 15px; flex: 0 0 15px; }
-@media (max-width: 760px) { .hero-loc { justify-content: center; } }
+@media (max-width: 640px) { .hero-loc { justify-content: center; } }
 
 /* Sidebar: profile photo instead of initials, following the theme */
 .brand-mark { overflow: hidden; padding: 0; background: var(--accent-soft); }
@@ -774,7 +774,7 @@ main > .section { padding: 3.25rem 0; }
 }
 .hero-links a:hover, .hero-links a:focus-visible { color: var(--text); border-color: var(--accent); background: var(--accent-soft); transform: translateY(-1px); text-decoration: none; }
 .hero-links svg, .hero-links .fl-mask { width: 18px; height: 18px; }
-@media (max-width: 760px) { .hero-links { justify-content: center; } }
+@media (max-width: 640px) { .hero-links { justify-content: center; } }
 
 /* ---------- Skills: tabs with one detail panel ---------- */
 :root { --sk-accent:#1f7d6e; --sk-accent-soft:rgba(31,125,110,.08); --sk-chip:#f5f7fb; }
@@ -1252,7 +1252,7 @@ main.case ~ .footer .footer-cta { display: none; }
 /* Intro: core technologies line */
 .hero-stack { list-style: none; margin: -0.9rem 0 1.5rem; padding: 0; display: flex; flex-wrap: wrap; gap: 0.2rem 0; font-size: 0.85rem; color: var(--muted); max-width: 60ch; }
 .hero-stack li + li::before { content: "·"; margin: 0 0.5rem; opacity: 0.7; }
-@media (max-width: 760px) { .hero-stack { justify-content: center; margin-inline: auto; } }
+@media (max-width: 640px) { .hero-stack { justify-content: center; margin-inline: auto; } }
 
 /* ---------- Engineering case studies: cards linking to the detail pages ---------- */
 #cases h2 { font-size: 1.2rem; font-weight: 400; color: var(--muted); letter-spacing: 0.02em; margin: 0 0 1.25rem; }
