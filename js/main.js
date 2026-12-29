@@ -414,3 +414,22 @@ if (yearEl) yearEl.textContent = new Date().getFullYear();
   window.addEventListener("resize", queue);
   update();
 })();
+
+// Fetch a page as soon as its link is pointed at, touched or focused, so it opens almost at once
+(function () {
+  var net = navigator.connection || {};
+  if (net.saveData || /2g/.test(net.effectiveType || "")) return;
+  var here = location.href.split("#")[0], done = {};
+  function warm(e) {
+    var a = e.target.closest && e.target.closest("a[href]");
+    if (!a || a.origin !== location.origin || a.hasAttribute("download")) return;
+    var url = a.href.split("#")[0];
+    if (url === here || done[url] || !window.fetch || !/(\/|\.html)$/.test(a.pathname)) return;
+    done[url] = true;
+    // Lands in the browser cache, which the click then reads from
+    fetch(url, { priority: "low" }).then(function (r) { return r.text(); }).catch(function () {});
+  }
+  ["pointerover", "touchstart", "focusin"].forEach(function (t) {
+    document.addEventListener(t, warm, { passive: true });
+  });
+})();
